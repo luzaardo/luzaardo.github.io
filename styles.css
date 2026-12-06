@@ -373,9 +373,12 @@ dialog h1, dialog h2, dialog h3, .case-body h2, .case-body h3, .case-body h3.lab
 .footer-note h2 { font-size: 1.0625rem; }
 
 /* ---------- Left side white; project side fills edge to edge, no gaps; all corners sharp ---------- */
-.intro { background: #fff; color: #111; --text: #111; --muted: #4a4a4a; --line: #cfcfcf; }
-.intro .name-line { background: linear-gradient(90deg, #111, rgba(17,17,17,.45)); }
-.intro .menu-link { color: #111; }
+.work { background: #fff; color: #111; --text: #111; --muted: #4a4a4a; --line: #cfcfcf; }
+.work-text { background: #fff; }
+.work-card img { opacity: 1; }
+.work .btn, .work .go { color: #111; border-color: #111; }
+.work .btn:hover, .work .go:hover { background: #111; color: #fff; }
+.work-item:hover .work-card { border-color: transparent; }
 .work { gap: 0; padding: 0 !important; }
 .work-item, .work-item.reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; min-height: clamp(18rem, 42vh, 28rem); border-bottom: 1px solid var(--line); }
 .work-card { aspect-ratio: auto; border: 0; position: relative; min-height: 14rem; }
@@ -388,11 +391,7 @@ dialog h1, dialog h2, dialog h3, .case-body h2, .case-body h3, .case-body h3.lab
 }
 main.split { padding: 0; }
 .intro { padding-left: clamp(1.25rem, 5vw, 4rem); padding-right: clamp(1.25rem, 5vw, 4rem); }
-.intro h1, .intro .subtitle { color: #111; }
 .work { display: flex; flex-direction: column; }
 .work-item { flex: 1 0 auto; }
 @media (min-width: 861px) and (min-height: 560px) { .intro { padding-left: clamp(2rem, 3.6vw, 4.5rem); padding-right: clamp(2rem, 3.6vw, 4.5rem); } }
 
-html.star-anim .name-text { background-image: linear-gradient(90deg, #111111 0.0%, #111111 34.0%, #1d2030 35.3%, #3a4268 36.7%, #5c6ca8 38.0%, #9aacec 39.3%, #8197e7 40.7%, #778fe5 42.0%, #a499e8 44.7%, #d891b3 47.3%, #f8a482 50.0%, #fcb25b 52.7%, #61d493 55.3%, #3fa397 58.0%, #4daa9f 59.3%, #71bbb2 60.7%, #5f9d96 62.0%, #3d6a65 63.3%, #1d2625 64.7%, #111111 66.0%, #111111 100.0%); }
-.intro .name-text { color: #111; }
-html.star-anim .intro .name-text { color: transparent; }
