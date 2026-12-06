@@ -466,3 +466,17 @@ body { background: #000; }
 .work-item:hover .work-text .go:hover, .work-item:focus-within .work-text .go:hover { color: #fff; }
 .work-item .go:focus-visible { outline: 3px solid #ffd479; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .work-text { transition: none; } }
+
+/* ---- Resting state is dimmer; each project gets its own hover color; the right side scrolls ---- */
+.work-text { background: #d6d6d6; color: #000; }
+.work-card img { filter: brightness(.72); transition: filter .25s ease; }
+.work-item:hover .work-card img, .work-item:focus-within .work-card img { filter: none; opacity: 1; }
+.work-item { --hover: #4a2370; flex: 0 0 auto; min-height: clamp(20rem, 50vh, 32rem); }
+.work-item:nth-of-type(4n+2) { --hover: #0b4f4a; }
+.work-item:nth-of-type(4n+3) { --hover: #7a1f3d; }
+.work-item:nth-of-type(4n+4) { --hover: #1f3a73; }
+.work-item:hover .work-text, .work-item:focus-within .work-text { background: var(--hover); color: #fff; }
+.work-item:last-of-type { border-bottom: 4px solid #000; }
+.work-more { background: #d6d6d6; color: #000; padding: clamp(1.5rem, 3vw, 3rem); min-height: 14rem; font-family: var(--font-sans); font-size: clamp(1rem, 1.5vw, 1.25rem); }
+.work-more p { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .work-card img { transition: none; } }
