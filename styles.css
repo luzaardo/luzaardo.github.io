@@ -720,3 +720,10 @@ html::-webkit-scrollbar-thumb { background: #fff; }
   .work-card, .work-card.project-card { aspect-ratio: 2 / 1; }
   .card-video { display: none; }
 }
+
+/* Privacy page: readable long-form text */
+.legal { max-width: 40rem; }
+.legal .legal-lead { font-size: 1.25rem; line-height: 1.4; margin: 0 0 2.25rem; }
+.legal h2 { font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; line-height: 1.2; margin: 2.25rem 0 .5rem; }
+.legal p { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; margin: 0 0 1rem; }
+.legal a { text-decoration: underline; text-underline-offset: .25em; }
