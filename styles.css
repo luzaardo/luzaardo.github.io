@@ -627,3 +627,25 @@ html::-webkit-scrollbar-thumb { background: #fff; }
 .c-link { font-family: var(--font-sans); font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
 #contact-dialog .c-title { font-family: var(--font-heading); }
 @media (prefers-reduced-motion: reduce) { .contact-btn { transition: none; } .contact-btn:hover, .contact-btn:focus-visible { transform: none; } }
+
+/* ---- Resume: just the preview on a darkened screen; hover turns it a palette color and shows the message ---- */
+#cv-dialog { width: auto; max-width: 96vw; max-height: 96vh; background: transparent; border: 0; padding: 1.5rem; overflow: auto; scrollbar-width: none; display: none; }
+#cv-dialog[open] { display: block; }
+#cv-dialog::-webkit-scrollbar { display: none; }
+#cv-dialog::backdrop { background: rgba(0,0,0,.93); }
+#cv-dialog .r-back { position: fixed; top: 1.25rem; left: 1.25rem; z-index: 2; background: #000; color: #fff; border-color: #fff; }
+.cv-card { position: relative; display: block; box-sizing: border-box; width: min(86vw, 26rem); aspect-ratio: 8.5 / 11; margin: 2.5rem auto 0; padding: clamp(2rem, 9vw, 3.5rem) clamp(1.5rem, 7vw, 3rem);
+  background: #fff; color: #000; text-decoration: none; border-radius: 0;
+  transition: background-color .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
+.cv-lines { display: block; }
+.cv-lines .line { display: block; height: .7rem; background: #d9d9d9; margin: .85rem 0; transition: background-color .3s ease, opacity .3s ease; }
+.cv-lines .line.title { width: 55%; height: 1.2rem; background: #1e1e1e; margin-bottom: 1.4rem; }
+.cv-lines .line.short { width: 40%; }
+.cv-lines .line.mid { width: 72%; }
+.cv-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.15; color: #000; opacity: 0; transition: opacity .3s ease; }
+.cv-card:hover, .cv-card:focus-visible { background: #df4f9a; transform: scale(1.03); }
+.cv-card:hover .line, .cv-card:focus-visible .line { opacity: .12; }
+.cv-card:hover .cv-msg, .cv-card:focus-visible .cv-msg { opacity: 1; }
+.cv-card:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+@media (hover: none) { .cv-card .cv-msg { opacity: 1; align-items: flex-end; padding-bottom: 12%; } .cv-card .line { opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .cv-card, .cv-card * { transition: none; } .cv-card:hover, .cv-card:focus-visible { transform: none; } }
