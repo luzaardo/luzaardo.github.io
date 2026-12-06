@@ -352,7 +352,7 @@ h1 { font-size: clamp(1.375rem, 2.1vw, 1.9rem); }
 
 /* Wide screens: the left side stays put, only the right side scrolls */
 @media (min-width: 861px) and (min-height: 560px) {
-  html, body { height: 100%; overflow: hidden; }
+  html:has(body.home), body.home { height: 100%; overflow: hidden; }
   .shell { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
   main.split { display: grid; grid-template-columns: 43fr 57fr; min-height: 0; padding: 0; }
   .intro { padding: 2rem clamp(2rem, 3.6vw, 4.5rem); justify-content: center; overflow-y: auto; min-height: 0; }
@@ -519,8 +519,8 @@ body { background: #000; }
 
 /* ============ Large screens: one fixed-ratio frame (the Figma 1440 x 1037), scaled to fit, centered ============ */
 @media (min-width: 1024px) and (min-height: 600px) {
-  html, body { height: 100%; overflow: hidden; background: #1e1e1e; }
-  .shell { position: absolute; left: 50%; top: 50%; width: 1440px; height: 1037px; margin: 0; overflow: hidden; background: #000;
+  html:has(body.home), body.home { height: 100%; overflow: hidden; background: #000; }
+  .shell { position: absolute; left: 50%; top: 50%; width: 1440px; height: 900px; margin: 0; overflow: hidden; background: #000;
            transform: translate(-50%, -50%) scale(var(--s, 1)); transform-origin: center; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
   main.split { grid-template-columns: 36fr 64fr; }
   .intro { padding: 90px 71px 40px; justify-content: flex-start; }
