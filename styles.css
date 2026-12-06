@@ -741,3 +741,7 @@ html::-webkit-scrollbar-thumb { background: #fff; }
 @media (prefers-reduced-motion: reduce) { .consent-actions button { transition: none; } }
 .legal .btn { margin-top: .25rem; }
 @media (min-width: 561px) { #consent-banner { left: auto; right: 16px; } }
+
+/* Second project box: everything inside is right-aligned, including on phones; the arrow tip sits exactly on the right edge */
+.work-item.reverse .work-text { text-align: right; }
+.work-item.reverse .work-text .go { align-self: flex-end; margin-right: calc(-0.25 * 1.1em); }
