@@ -518,16 +518,16 @@ body { background: #000; }
 @media (prefers-reduced-motion: reduce) { .name-grad { animation: none; } }
 
 /* ============ Large screens: one fixed-ratio frame (the Figma 1440 x 1037), scaled to fit, centered ============ */
-@media (min-width: 1024px) and (min-height: 600px) {
+@media (min-width: 861px) and (min-height: 560px) {
   html:has(body.home), body.home { height: 100%; overflow: hidden; background: #000; }
   .shell { position: absolute; left: 50%; top: 50%; width: 1440px; height: 900px; margin: 0; overflow: hidden; background: #000;
            transform: translate(-50%, -50%) scale(var(--s, 1)); transform-origin: center; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
   main.split { grid-template-columns: 36fr 64fr; }
-  .intro { padding: 90px 71px 40px; justify-content: flex-start; }
+  .intro { padding: 60px 71px 28px; justify-content: flex-start; }
   .intro h1 { font-size: 64px; line-height: 1.2; margin: 0 0 12px; max-width: 6.5em; }
-  .intro .subtitle { font-size: 32px; line-height: 1.25; max-width: 340px; margin: 0 0 40px; }
-  .intro .menu { gap: 40px; }
-  .intro .menu-link { font-size: 40px; line-height: 56px; min-height: 56px; }
+  .intro .subtitle { font-size: 32px; line-height: 1.2; max-width: 340px; margin: 0 0 28px; }
+  .intro .menu { gap: 20px; }
+  .intro .menu-link { font-size: 40px; line-height: 52px; min-height: 52px; }
   .work-item, .work-item.reverse { min-height: 465px; }
   .work-text { padding: 44px 40px; gap: 12px; }
   .work-text .result { font-size: 48px; }
@@ -574,3 +574,6 @@ html::-webkit-scrollbar-thumb { background: #fff; }
   .work, html { scrollbar-width: thin; scrollbar-color: #fff #000; }
 }
 .intro { scrollbar-width: none; }
+
+/* Left side is completely static: it never scrolls */
+.intro { overflow: hidden; }
