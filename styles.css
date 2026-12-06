@@ -775,40 +775,32 @@ html::-webkit-scrollbar-thumb { background: #fff; }
 @media (max-width: 860px) { .learn-more { margin-bottom: 1.25rem; } }
 @media (prefers-reduced-motion: reduce) { .learn-more { transition: none; } }
 
-/* Opening animation: each letter of the name flickers on like a neon sign powering up (no glow) */
+/* Opening animation: the letters of the name softly come on, one after another, with a single gentle dip (no glow) */
 .name-grad { animation: none; }
-.name-first > span, .name-last > span { animation: neon-on 1.9s steps(1, end) both; }
+.name-first > span, .name-last > span { animation: neon-on 2.2s ease-in-out both; }
 @keyframes neon-on {
   0%   { opacity: 0; }
-  6%   { opacity: .85; }
-  9%   { opacity: 0; }
-  16%  { opacity: .6; }
-  19%  { opacity: 0; }
-  27%  { opacity: 1; }
-  31%  { opacity: .15; }
-  36%  { opacity: 1; }
-  41%  { opacity: .3; }
-  44%  { opacity: 1; }
-  58%  { opacity: .55; }
-  61%  { opacity: 1; }
+  30%  { opacity: .55; }
+  42%  { opacity: .3; }
+  70%  { opacity: 1; }
   100% { opacity: 1; }
 }
-.name-first > span:nth-child(1) { animation-delay: 0.15s; }
-.name-first > span:nth-child(2) { animation-delay: 0.9s; }
-.name-first > span:nth-child(3) { animation-delay: 0.35s; }
-.name-first > span:nth-child(4) { animation-delay: 1.25s; }
-.name-first > span:nth-child(5) { animation-delay: 0.55s; }
-.name-first > span:nth-child(6) { animation-delay: 0.05s; }
-.name-first > span:nth-child(7) { animation-delay: 0.75s; }
-.name-first > span:nth-child(8) { animation-delay: 1.05s; }
-.name-first > span:nth-child(9) { animation-delay: 0.4s; }
-.name-last > span:nth-child(1) { animation-delay: 0.6s; }
-.name-last > span:nth-child(2) { animation-delay: 0.2s; }
-.name-last > span:nth-child(3) { animation-delay: 1.15s; }
-.name-last > span:nth-child(4) { animation-delay: 0.3s; }
-.name-last > span:nth-child(5) { animation-delay: 0.85s; }
-.name-last > span:nth-child(6) { animation-delay: 0.1s; }
-.name-last > span:nth-child(7) { animation-delay: 0.95s; }
+.name-first > span:nth-child(1) { animation-delay: 0.0s; }
+.name-first > span:nth-child(2) { animation-delay: 0.14s; }
+.name-first > span:nth-child(3) { animation-delay: 0.07s; }
+.name-first > span:nth-child(4) { animation-delay: 0.28s; }
+.name-first > span:nth-child(5) { animation-delay: 0.2s; }
+.name-first > span:nth-child(6) { animation-delay: 0.35s; }
+.name-first > span:nth-child(7) { animation-delay: 0.12s; }
+.name-first > span:nth-child(8) { animation-delay: 0.42s; }
+.name-first > span:nth-child(9) { animation-delay: 0.26s; }
+.name-last > span:nth-child(1) { animation-delay: 0.5s; }
+.name-last > span:nth-child(2) { animation-delay: 0.58s; }
+.name-last > span:nth-child(3) { animation-delay: 0.64s; }
+.name-last > span:nth-child(4) { animation-delay: 0.55s; }
+.name-last > span:nth-child(5) { animation-delay: 0.74s; }
+.name-last > span:nth-child(6) { animation-delay: 0.68s; }
+.name-last > span:nth-child(7) { animation-delay: 0.82s; }
 @media (prefers-reduced-motion: reduce) { .name-first > span, .name-last > span { animation: none; } }
 
 /* Faster fade so the video appears right away on hover */
