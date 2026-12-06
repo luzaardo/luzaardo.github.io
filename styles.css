@@ -811,3 +811,35 @@ html::-webkit-scrollbar-thumb { background: #fff; }
 .subtitle-link:hover { color: #df4f9a; }
 .intro:has(.subtitle-link:hover) .learn-more { color: #df4f9a; text-decoration-thickness: 2px; }
 @media (prefers-reduced-motion: reduce) { .subtitle-link { transition: none; } }
+
+/* ===== About page (from the Figma "Desktop - 1" design, 1440 x 1024) ===== */
+body.about-page { background: #000; color: #fff; margin: 0; font-family: var(--font-sans); }
+.about-back { position: fixed; top: 1.25rem; left: 1.25rem; z-index: 5; background: #000; color: #fff; border-color: #fff; }
+.about-title, .about-currently { font-family: var(--font-heading); font-weight: 700; line-height: 1.1; margin: 0; }
+.about-body p, .about-now { font-family: var(--font-sans); font-weight: 400; margin: 0; }
+.about-body strong { font-weight: 700; }
+.about-photo { background: #1e1e1e; border-radius: 0; }
+
+/* Phones and small windows: stacked and flowing */
+.about-stage { box-sizing: border-box; padding: 5rem 1.25rem 3rem; max-width: 40rem; margin: 0 auto; }
+.about-photo { width: 100%; max-width: 22rem; aspect-ratio: 550 / 670; margin: 0 0 2rem; }
+.about-title { font-size: 2.75rem; margin-bottom: 1rem; }
+.about-body p { font-size: 1.125rem; line-height: 1.5; margin-bottom: 1.25rem; }
+.about-currently { font-size: 1.875rem; margin: 2.25rem 0 .75rem; }
+.about-now { font-size: 1rem; line-height: 1.5; }
+.about-page br.d { display: none; }
+
+/* Desktop: the exact layout from the design, scaled to fit the window; black everywhere else */
+@media (min-width: 861px) and (min-height: 560px) {
+  html:has(body.about-page), body.about-page { height: 100%; overflow: hidden; }
+  .about-stage { position: absolute; left: 50%; top: 50%; width: 1440px; height: 1024px; max-width: none; margin: 0; padding: 0; transform: translate(-50%, -50%) scale(var(--as, 1)); transform-origin: center; }
+  .about-photo { position: absolute; left: 131px; top: 166px; width: 550px; max-width: none; height: 670px; aspect-ratio: auto; margin: 0; }
+  .about-text { position: absolute; left: 720px; top: 0; width: 700px; height: 100%; }
+  .about-title { position: absolute; top: 148px; left: 0; font-size: 64px; line-height: 1.1; margin: 0; }
+  .about-body { position: absolute; top: 232px; left: 0; width: 700px; }
+  .about-body p { font-size: 24px; line-height: 1.2; margin: 0; }
+  .about-body p + p { margin-top: 1.2em; }
+  .about-currently { position: absolute; top: 692px; left: 0; font-size: 40px; margin: 0; }
+  .about-now { position: absolute; top: 755px; left: 0; width: 700px; font-size: 20px; line-height: 1.25; }
+  .about-page br.d { display: inline; }
+}
