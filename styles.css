@@ -751,8 +751,6 @@ html::-webkit-scrollbar-thumb { background: #fff; }
 .work-item .go::after { content: ""; position: absolute; inset: 0; z-index: 2; }
 .work-item:has(.go:focus-visible) { outline: 3px solid #fff; outline-offset: -6px; box-shadow: inset 0 0 0 6px #000; }
 .work-item .go:focus-visible { outline: none; box-shadow: none; }
-/* Preview videos also play by themselves on phones */
-@media (max-width: 860px), (max-height: 559px) { .card-video { display: block; } }
 @media (prefers-reduced-motion: reduce) { .card-video { display: none !important; } }
 
 /* Longer introduction under the name: smaller, wider, fits above the menu */
@@ -812,3 +810,6 @@ html::-webkit-scrollbar-thumb { background: #fff; }
 .name-last > span:nth-child(6) { animation-delay: 0.1s; }
 .name-last > span:nth-child(7) { animation-delay: 0.95s; }
 @media (prefers-reduced-motion: reduce) { .name-first > span, .name-last > span { animation: none; } }
+
+/* Faster fade so the video appears right away on hover */
+.card-video { transition: opacity .12s linear; }
