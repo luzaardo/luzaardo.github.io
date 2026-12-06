@@ -668,7 +668,7 @@ html::-webkit-scrollbar-thumb { background: #fff; }
 
 @media (min-width: 861px) and (min-height: 560px) {
   .shell { width: 1842px; height: calc(var(--sh, 900) * 1px); }
-  main.split { position: relative; grid-template-columns: 696px 1146px; }
+  main.split { position: relative; grid-template-columns: 620px 1222px; }
   .site-footer { height: 136px; }
 
   /* Left side: everything centred on one line, like the reference */
@@ -693,7 +693,7 @@ html::-webkit-scrollbar-thumb { background: #fff; }
   .scroll-squiggle img { position: absolute; left: 7px; top: 0; height: 220px; width: auto; will-change: transform; }
 
   /* Footer: email lines up with the subtitle; legal in the middle; "Currently" ends at the tiles' right edge */
-  .site-footer { grid-template-columns: 1fr auto 210px; gap: 0 110px; padding: 0 200px 0 189px; box-sizing: border-box; }
+  .site-footer { grid-template-columns: 1fr auto 210px; gap: 0 110px; padding: 0 200px 0 151px; box-sizing: border-box; }
   .footer-note { max-width: none; width: 210px; }
   .footer-email, .footer-legal { font-size: 22px; }
   .footer-note h2 { font-size: 16.5px; }
@@ -709,4 +709,14 @@ html::-webkit-scrollbar-thumb { background: #fff; }
   .work-card, .work-card.project-card { aspect-ratio: 1 / 1; min-height: 0; }
   .work-text { padding: 1.5rem 1.25rem 1.75rem; gap: .5rem; }
   .work-text .result { text-wrap: balance; }
+}
+
+/* Preview video: sits over the drawing and fades in while the project is hovered or focused */
+.card-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.work-item.playing .card-video { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .card-video { display: none; } }
+@media (max-width: 860px), (max-height: 559px) {
+  /* previews are half as tall as before */
+  .work-card, .work-card.project-card { aspect-ratio: 2 / 1; }
+  .card-video { display: none; }
 }

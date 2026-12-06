@@ -29,7 +29,7 @@
 
     <section class="work" id="work" aria-label="Projects" tabindex="0">
       <article class="work-item" data-also-img="project-2-postpartum">
-        <a class="work-card project-card" href="project-2.html" tabindex="-1" aria-hidden="true"><img src="images/art-postpartum.webp" width="640" height="1016" alt="" decoding="async"></a>
+        <a class="work-card project-card" href="project-2.html" tabindex="-1" aria-hidden="true"><img src="images/art-postpartum.webp" width="640" height="1031" alt="" decoding="async"><video class="card-video" src="video/placeholder-preview.mp4" muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video></a>
         <div class="work-text">
           <h2 class="result">Postpartum Support Service</h2>
           <p class="result-sub">Project description. 1 sentence.</p>
@@ -37,7 +37,7 @@
         </div>
       </article>
       <article class="work-item reverse" data-also-img="project-1-bocabox">
-        <a class="work-card project-card" href="project-1.html" tabindex="-1" aria-hidden="true"><img src="images/art-bocabox.webp" width="601" height="1252" alt="" decoding="async"></a>
+        <a class="work-card project-card" href="project-1.html" tabindex="-1" aria-hidden="true"><img src="images/art-bocabox.webp" width="601" height="1252" alt="" decoding="async"><video class="card-video" src="video/placeholder-preview.mp4" muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video></a>
         <div class="work-text">
           <h2 class="result">Bocabox Meal Prep Website</h2>
           <p class="result-sub">Project description. 1 sentence.</p>
@@ -313,6 +313,23 @@
         const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
         if (split.matches && work) work.scrollTo({ top: 0, behavior }); else window.scrollTo({ top: 0, behavior });
         if (top) top.focus({ preventScroll: true });
+      });
+    })();
+
+    // Project preview video: plays (first 5 seconds, looping) inside the drawing square while the project is hovered or focused.
+    // Not on touch screens, and not for people who asked their device to reduce motion.
+    (function () {
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+      document.querySelectorAll('.work-item').forEach(item => {
+        const v = item.querySelector('.card-video');
+        if (!v) return;
+        const play = () => { if (!canHover.matches || calm.matches) return; v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); item.classList.add('playing'); };
+        const stop = () => { item.classList.remove('playing'); v.pause(); };
+        item.addEventListener('mouseenter', play);
+        item.addEventListener('mouseleave', stop);
+        item.addEventListener('focusin', play);
+        item.addEventListener('focusout', e => { if (!item.contains(e.relatedTarget)) stop(); });
       });
     })();
 
