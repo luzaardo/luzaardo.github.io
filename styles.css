@@ -754,3 +754,11 @@ html::-webkit-scrollbar-thumb { background: #fff; }
 /* Preview videos also play by themselves on phones */
 @media (max-width: 860px), (max-height: 559px) { .card-video { display: block; } }
 @media (prefers-reduced-motion: reduce) { .card-video { display: none !important; } }
+
+/* Longer introduction under the name: smaller, wider, fits above the menu */
+@media (min-width: 861px) and (min-height: 560px) {
+  .intro { padding-top: 70px; }
+  .intro h1 { margin-bottom: 26px; }
+  .intro .subtitle { font-size: 19px; line-height: 1.42; max-width: 420px; margin-bottom: 48px; }
+  .intro .menu { gap: 36px; }
+}
