@@ -4,7 +4,7 @@
   src: url("fonts/young-serif-latin-400-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Playfair"; font-style: normal; font-weight: 400; font-display: swap;
+  font-family: "Playfair"; font-style: normal; font-weight: 400 700; font-display: swap;
   src: url("fonts/playfair-latin-400-normal.woff2") format("woff2");
 }
 @font-face {
@@ -395,3 +395,51 @@ main.split { padding: 0; }
 .work-item { flex: 1 0 auto; }
 @media (min-width: 861px) and (min-height: 560px) { .intro { padding-left: clamp(2rem, 3.6vw, 4.5rem); padding-right: clamp(2rem, 3.6vw, 4.5rem); } }
 
+
+/* ================= Figma mid-fidelity design (home) ================= */
+body { background: #000; }
+.intro { background: #000; color: #fff; --text: #fff; --muted: #fff; --line: #fff; padding: clamp(2rem, 6.3vw, 5rem) clamp(1.5rem, 4.9vw, 4.5rem); justify-content: flex-start; gap: 0; }
+.intro h1 { font-family: var(--font-heading); font-weight: 700; font-size: clamp(2.5rem, 4.45vw, 4rem); line-height: 1.2; letter-spacing: 0; margin: 0 0 1.25rem; max-width: 6.5em; }
+.intro h1 span span { display: inline; }
+.intro .subtitle { font-family: var(--font-sans); font-weight: 400; font-size: clamp(1.375rem, 2.2vw, 2rem); line-height: 1.25; letter-spacing: 0; max-width: 14em; margin: 0 0 clamp(2rem, 6vw, 5rem); color: #fff; }
+.intro .menu { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(.4rem, 1.4vw, 1.25rem); padding: 0; margin: 0; list-style: none; }
+.intro .menu-link { font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1.4; letter-spacing: 0; text-transform: none; color: #fff; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: .12em; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; }
+.intro .menu-link:hover { text-decoration-thickness: 2px; }
+.intro .menu-link.egg-link { opacity: .13; filter: none; transition: opacity 1s ease; }
+.intro .menu-link.egg-link.shown, .intro .menu-link.egg-link:focus-visible { opacity: 1; }
+.work, .work-text { background: #fff; color: #000; }
+.work-item, .work-item.reverse { border-bottom: 4px solid #000; }
+.work-item:last-child { border-bottom: 0; }
+.work-text { gap: .5rem; padding: clamp(1.25rem, 2.8vw, 2.5rem); }
+.work-text .result { font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.75rem, 3.33vw, 3rem); line-height: 1.1; border: 0; padding: 0; margin: 0; color: #000; }
+.work-text .result-sub { font-family: var(--font-sans); font-weight: 400; font-size: clamp(1rem, 1.67vw, 1.5rem); line-height: 1.3; color: #000; }
+.work-text .go { margin-top: auto; align-self: flex-start; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1rem, 1.67vw, 1.5rem); color: #000; background: none; border: 0; padding: .6rem 0; min-width: 0; min-height: 44px; text-decoration: underline; text-underline-offset: .15em; display: inline-flex; align-items: center; }
+.work-text .go:hover { background: none; color: #000; text-decoration-thickness: 2px; }
+.work-item.reverse .work-text { text-align: right; }
+.work-item.reverse .work-text .go { align-self: flex-end; }
+.site-footer { background: #000; color: #fff; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 1rem clamp(2rem, 6vw, 5rem); padding: 1.4rem clamp(1.5rem, 4.9vw, 4.5rem); border-top: 0; font-family: var(--font-heading); }
+.site-footer * { font-family: var(--font-heading); }
+.footer-email { font-size: clamp(.9375rem, 1.4vw, 1.25rem); color: #fff; }
+.footer-legal { font-size: clamp(.9375rem, 1.4vw, 1.25rem); color: #fff; gap: 2rem; }
+.footer-legal a { color: #fff; }
+.footer-note { text-align: right; max-width: 13rem; margin-left: auto; color: #fff; }
+.footer-note h2 { font-size: .9375rem; font-weight: 700; margin: 0 0 .15rem; color: #fff; }
+.footer-note p { margin: 0; font-size: .6875rem; line-height: 1.3; color: #fff; }
+.to-top-btn { background: #000; color: #fff; border-color: #fff; }
+@media (min-width: 861px) and (min-height: 560px) {
+  main.split { grid-template-columns: 36fr 64fr; }
+  .work { border-left: 0; }
+  .site-footer { border-top: 0; padding: 1.25rem clamp(1.5rem, 4.9vw, 4.5rem); }
+}
+@media (max-width: 860px) {
+  .site-footer { grid-template-columns: 1fr; padding-bottom: 4.5rem; }
+  .footer-note { text-align: left; margin-left: 0; max-width: 20rem; }
+  .intro h1 { max-width: none; }
+  .work-item.reverse .work-text { text-align: left; }
+  .work-item.reverse .work-text .go { align-self: flex-start; }
+}
+@container (max-width: 559px) {
+  .work-text .result { font-size: clamp(1.75rem, 8vw, 2.25rem); }
+}
+.work-text .result, .work-text .result-sub { text-align: inherit; }
+.site-footer, .site-footer * { letter-spacing: 0; }
