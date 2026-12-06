@@ -19,11 +19,12 @@
       <p>Cloudflare Web Analytics counts which pages are opened, how many visits there are, and general information such as country, device type, browser and operating system. It uses no cookies and does not follow you from site to site.</p>
 
       <h2>Heatmaps and replays</h2>
-      <p>Only if you click <strong>Accept</strong> on the banner, Microsoft Clarity records how the pages are used (scrolls, clicks and mouse movement) to make heatmaps and replays. It sets its own cookies, and it hides anything you type. If you click <strong>Decline</strong>, it never loads.</p>
+      <p>Microsoft Clarity records how the pages are used (scrolls, clicks and mouse movement) to make heatmaps and replays. It sets its own cookies, and it hides anything you type. It starts on its own for most visitors. If your device is set to a European time zone (EU or UK), where the law requires asking first, it only starts after you click <strong>Accept</strong> on a small box.</p>
 
       <h2>Your choice</h2>
-      <p>Your answer is remembered in your browser&rsquo;s local storage, so you aren&rsquo;t asked again. It isn&rsquo;t shared with anyone and you can clear it with your browser data.</p>
-      <button class="btn" type="button" onclick="lzAnalyticsReset()">Change my choice</button>
+      <p>Your choice is remembered in your browser&rsquo;s local storage. It isn&rsquo;t shared with anyone and you can clear it with your browser data. You can turn heatmaps and replays off here at any time:</p>
+      <button class="btn" type="button" onclick="lzAnalyticsOptOut()">Stop heatmaps and replays</button>
+      <p id="optout-status" role="status" aria-live="polite"></p>
 
       <h2>Hosting</h2>
       <p>The site is hosted by GitHub Pages, and its web address runs through Cloudflare. Like any web host, they may keep basic technical logs (such as your IP address and the pages requested) to run and protect their services. I don&rsquo;t receive or use that information. Their own policies apply to it.</p>
@@ -35,7 +36,7 @@
       <p>No ads, no selling or sharing data, no tracking across other sites.</p>
 
       <h2>Opting out</h2>
-      <p>Turn on Global Privacy Control or Do Not Track in your browser and Clarity never runs, and you won&rsquo;t be asked. You can also click Decline on the banner, or use the button above at any time.</p>
+      <p>Turn on Global Privacy Control or Do Not Track in your browser and Clarity never runs, and you won&rsquo;t be asked. You can also use the button above at any time.</p>
 
       <h2>Copyright</h2>
       <p>&copy; 2026 Valentina Luzardo. All rights reserved. The text, drawings, case studies, photographs and design on this site are my original work unless noted otherwise. Please don&rsquo;t copy, reproduce, or reuse them without my written permission. To ask about using something, write to me.</p>

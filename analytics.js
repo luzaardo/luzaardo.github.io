@@ -1,7 +1,8 @@
 /* Privacy-first analytics.
    - Cloudflare Web Analytics is added by Cloudflare itself (no cookies).
-   - Microsoft Clarity (heatmaps / replays) only loads after the visitor clicks "Accept".
-   - Nothing loads, and no banner shows, if the browser sends Global Privacy Control or Do Not Track. */
+   - Microsoft Clarity (heatmaps / replays) starts by itself, with no banner, for visitors outside Europe.
+   - Visitors whose device is set to a European time zone (EU / UK, where the law requires asking first) see an Accept / Decline box instead.
+   - Nothing loads, and no banner shows, if the browser sends Global Privacy Control or Do Not Track, or the visitor opted out. */
 (function () {
   var CLARITY_ID = 'zonpforxb6', KEY = 'lz-analytics';
   var off = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1';
@@ -30,13 +31,20 @@
     document.body.appendChild(b);
   }
 
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var askFirst = /^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(tz);
+
   function start() {
     if (off) return;
     var v = get();
-    if (v === 'accepted') loadClarity(); else if (v !== 'declined') banner();
+    if (v === 'declined') return;
+    if (v === 'accepted' || !askFirst) loadClarity(); else banner();
   }
 
-  // Privacy page: "Change my choice" button
-  window.lzAnalyticsReset = function () { set(null); if (!off) banner(); };
+  // Privacy page: "Stop heatmaps and replays" button
+  window.lzAnalyticsOptOut = function () {
+    set('declined');
+    var m = document.getElementById('optout-status'); if (m) m.textContent = 'Done. Heatmaps and replays are off in this browser.';
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
