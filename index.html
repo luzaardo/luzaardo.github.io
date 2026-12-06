@@ -29,7 +29,7 @@
 
     <section class="work" id="work" aria-label="Projects" tabindex="0">
       <article class="work-item" data-also-img="project-2-postpartum">
-        <a class="work-card project-card" href="project-2.html" tabindex="-1" aria-hidden="true"><img src="images/project-2-postpartum-wide-1280.webp" srcset="images/project-2-postpartum-wide-640.webp 640w, images/project-2-postpartum-wide-1280.webp 1280w" sizes="(min-width: 861px) 34vw, 92vw" width="1280" height="960" alt="" loading="lazy" decoding="async"></a>
+        <a class="work-card project-card" href="project-2.html" tabindex="-1" aria-hidden="true"><img src="images/art-postpartum.webp" width="640" height="1016" alt="" decoding="async"></a>
         <div class="work-text">
           <h2 class="result">Postpartum Support Service</h2>
           <p class="result-sub">Project description. 1 sentence.</p>
@@ -37,7 +37,7 @@
         </div>
       </article>
       <article class="work-item reverse" data-also-img="project-1-bocabox">
-        <a class="work-card project-card" href="project-1.html" tabindex="-1" aria-hidden="true"><img src="images/project-1-bocabox-wide-1280.webp" srcset="images/project-1-bocabox-wide-640.webp 640w, images/project-1-bocabox-wide-1280.webp 1280w" sizes="(min-width: 861px) 34vw, 92vw" width="1280" height="960" alt="" decoding="async"></a>
+        <a class="work-card project-card" href="project-1.html" tabindex="-1" aria-hidden="true"><img src="images/art-bocabox.webp" width="601" height="1252" alt="" decoding="async"></a>
         <div class="work-text">
           <h2 class="result">Bocabox Meal Prep Website</h2>
           <p class="result-sub">Project description. 1 sentence.</p>
@@ -48,6 +48,8 @@
         <p>Placeholder: more information will go here.</p>
       </section>
     </section>
+    <!-- Scroll indicator: the curly orange line travels down the right edge as the projects scroll -->
+    <div class="scroll-squiggle" aria-hidden="true"><img src="images/scroll-squiggle.webp" width="151" height="1887" alt="" decoding="async"></div>
   </main>
 
   <footer class="site-footer">
@@ -96,12 +98,15 @@
   </dialog>
 
   <script>
-    // Large screens: the whole page is one fixed-ratio frame (1440 x 900) that scales to fit the window
+    // Large screens: the page is one frame, 1842 px wide, that scales to fill the window edge to edge.
+    // Extra height just shows more of the page; only a window wider than the frame gets black side bars.
     (function () {
       const root = document.documentElement;
       function fit() {
-        const s = Math.min(window.innerWidth / 1440, window.innerHeight / 900, 1.5);
+        const W = 1842, MINH = 900;
+        const s = Math.min(window.innerWidth / W, window.innerHeight / MINH);
         root.style.setProperty('--s', s.toFixed(4));
+        root.style.setProperty('--sh', Math.max(MINH, window.innerHeight / s).toFixed(1));
       }
       fit(); window.addEventListener('resize', fit);
     })();
@@ -309,6 +314,24 @@
         if (split.matches && work) work.scrollTo({ top: 0, behavior }); else window.scrollTo({ top: 0, behavior });
         if (top) top.focus({ preventScroll: true });
       });
+    })();
+
+    // Scroll squiggle: slides down the right edge in step with the scrolling projects (wide screens only)
+    (function () {
+      const work = document.getElementById('work');
+      const sq = document.querySelector('.scroll-squiggle');
+      if (!work || !sq) return;
+      const img = sq.firstElementChild;
+      function place() {
+        const max = work.scrollHeight - work.clientHeight;
+        const ratio = max > 0 ? work.scrollTop / max : 0;
+        const start = 165, end = Math.max(start, sq.clientHeight - img.offsetHeight - 24);
+        img.style.transform = 'translateY(' + (start + ratio * (end - start)).toFixed(1) + 'px)';
+      }
+      work.addEventListener('scroll', place, { passive: true });
+      window.addEventListener('resize', place);
+      if (window.ResizeObserver) new ResizeObserver(place).observe(work);
+      place();
     })();
 
     // Playground easter egg.
