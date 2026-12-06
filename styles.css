@@ -762,3 +762,17 @@ html::-webkit-scrollbar-thumb { background: #fff; }
   .intro .subtitle { font-size: 19px; line-height: 1.42; max-width: 420px; margin-bottom: 48px; }
   .intro .menu { gap: 36px; }
 }
+
+/* Smaller introduction, with a small "Learn more" link right underneath (replaces About in the menu) */
+.intro .subtitle { font-size: 1.0625rem; line-height: 1.45; margin-bottom: .6rem; }
+.learn-more { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; transition: text-decoration-thickness .2s ease, color .2s ease; }
+.learn-more:hover, .learn-more:focus-visible { text-decoration-thickness: 2px; color: #df4f9a; }
+.learn-more:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (min-width: 861px) and (min-height: 560px) {
+  .intro .subtitle { font-size: 16px; line-height: 1.45; max-width: 400px; margin-bottom: 8px; }
+  .learn-more { font-size: 17px; margin-bottom: 40px; }
+  .intro { padding-top: 90px; }
+  .intro .menu { gap: 38px; }
+}
+@media (max-width: 860px) { .learn-more { margin-bottom: 1.25rem; } }
+@media (prefers-reduced-motion: reduce) { .learn-more { transition: none; } }
