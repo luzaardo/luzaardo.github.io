@@ -611,34 +611,19 @@ html::-webkit-scrollbar-thumb { background: #fff; }
 .footer-email:hover, .footer-email:focus-visible, .footer-legal a:hover, .footer-legal a:focus-visible { color: #df4f9a; }
 @media (prefers-reduced-motion: reduce) { .footer-email, .footer-legal a { transition: none; } }
 
-/* ---- Contact: two floating receipts over a darkened screen ---- */
-#contact-dialog { width: auto; max-width: 96vw; max-height: 96vh; background: transparent; border: 0; padding: 1.5rem; overflow: auto; color: #1e1e1e; scrollbar-width: none; }
+/* ---- Contact: two rectangular buttons over a darkened screen ---- */
+#contact-dialog { width: auto; max-width: 96vw; max-height: 96vh; background: transparent; border: 0; padding: 1.5rem; overflow: auto; scrollbar-width: none; }
 #contact-dialog::-webkit-scrollbar { display: none; }
 #contact-dialog::backdrop { background: rgba(0,0,0,.93); }
 #contact-dialog .r-back { position: fixed; top: 1.25rem; left: 1.25rem; z-index: 2; background: #000; color: #fff; border-color: #fff; }
-.receipts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); padding: 2.5rem 0 1rem; }
-.receipt { display: block; width: min(74vw, 300px); text-decoration: none; color: #1e1e1e; filter: drop-shadow(0 18px 28px rgba(0,0,0,.85)) drop-shadow(0 2px 3px rgba(0,0,0,.6)); transform: rotate(var(--tilt, -2deg)); transition: transform .35s cubic-bezier(.2,.7,.2,1), filter .35s ease; }
-.receipt.r1 { --tilt: -2.2deg; --tear: polygon(0.0% 0.5%, 3.8% 0.4%, 7.7% 1.7%, 11.5% 0.2%, 15.4% 1.4%, 19.2% 1.0%, 23.1% 0.2%, 26.9% 1.3%, 30.8% 0.1%, 34.6% 1.1%, 38.5% 0.2%, 42.3% 0.2%, 46.2% 1.1%, 50.0% 2.1%, 53.8% 0.3%, 57.7% 0.6%, 61.5% 1.6%, 65.4% 2.5%, 69.2% 1.5%, 73.1% 1.0%, 76.9% 2.5%, 80.8% 0.1%, 84.6% 2.2%, 88.5% 0.8%, 92.3% 0.4%, 96.2% 0.3%, 100.0% 0.5%, 98.2% 9.2%, 98.7% 20.3%, 99.2% 30.1%, 99.9% 38.9%, 99.5% 50.4%, 99.1% 59.6%, 98.7% 69.9%, 99.3% 80.7%, 98.5% 89.4%, 100.0% 99.1%, 96.2% 98.5%, 92.3% 97.5%, 88.5% 98.0%, 84.6% 99.2%, 80.8% 97.3%, 76.9% 99.7%, 73.1% 98.8%, 69.2% 97.9%, 65.4% 99.6%, 61.5% 98.6%, 57.7% 99.9%, 53.8% 98.1%, 50.0% 97.9%, 46.2% 98.4%, 42.3% 97.5%, 38.5% 99.1%, 34.6% 98.1%, 30.8% 98.3%, 26.9% 98.4%, 23.1% 98.7%, 19.2% 97.6%, 15.4% 97.4%, 11.5% 98.7%, 7.7% 98.1%, 3.8% 99.8%, 0.0% 98.9%, 1.4% 91.2%, 1.8% 79.5%, 0.8% 70.4%, 0.0% 59.9%, 0.4% 49.1%, 0.1% 40.6%, 0.3% 29.4%, 0.9% 20.9%, 0.2% 9.9%); }
-.receipt.r2 { --tilt: 1.8deg; --tear: polygon(0.0% 0.2%, 3.8% 1.8%, 7.7% 1.7%, 11.5% 1.2%, 15.4% 0.6%, 19.2% 2.1%, 23.1% 2.1%, 26.9% 1.3%, 30.8% 1.3%, 34.6% 0.6%, 38.5% 0.0%, 42.3% 1.0%, 46.2% 1.5%, 50.0% 0.2%, 53.8% 2.1%, 57.7% 0.6%, 61.5% 0.6%, 65.4% 0.1%, 69.2% 2.6%, 73.1% 1.9%, 76.9% 2.3%, 80.8% 1.6%, 84.6% 0.1%, 88.5% 0.9%, 92.3% 1.3%, 96.2% 0.3%, 100.0% 1.4%, 99.2% 9.2%, 98.2% 19.1%, 98.0% 29.9%, 98.8% 39.6%, 98.9% 49.2%, 99.9% 60.9%, 99.5% 70.7%, 99.5% 81.1%, 98.0% 90.6%, 100.0% 98.9%, 96.2% 98.4%, 92.3% 98.0%, 88.5% 99.7%, 84.6% 98.7%, 80.8% 97.7%, 76.9% 99.4%, 73.1% 97.4%, 69.2% 97.5%, 65.4% 98.9%, 61.5% 99.0%, 57.7% 98.7%, 53.8% 98.9%, 50.0% 97.2%, 46.2% 98.9%, 42.3% 99.9%, 38.5% 99.7%, 34.6% 98.0%, 30.8% 97.2%, 26.9% 98.6%, 23.1% 98.6%, 19.2% 98.5%, 15.4% 97.9%, 11.5% 99.4%, 7.7% 98.3%, 3.8% 98.4%, 0.0% 99.1%, 0.4% 89.2%, 0.8% 81.0%, 0.8% 70.2%, 0.7% 59.0%, 0.1% 50.8%, 1.7% 39.7%, 1.5% 30.4%, 2.0% 21.1%, 0.9% 11.2%); }
-.receipt:hover, .receipt:focus-visible { transform: rotate(0deg) scale(1.07); filter: drop-shadow(0 26px 38px rgba(0,0,0,.9)) drop-shadow(0 2px 4px rgba(0,0,0,.6)); }
-.receipt:focus-visible { outline: 3px solid #fff; outline-offset: 10px; }
-.receipt-paper { display: flex; flex-direction: column; gap: .7rem; box-sizing: border-box; min-height: 26rem; padding: 3.6rem 1.4rem 1.6rem; clip-path: var(--tear);
-  background-color: #d9d9d9; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), linear-gradient(100deg, rgba(255,255,255,.35), rgba(0,0,0,.08) 55%, rgba(255,255,255,.2)); background-blend-mode: multiply, normal;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace; font-size: .875rem; letter-spacing: .04em; text-transform: uppercase; }
-.receipt-paper > * { display: block; }
-.r-rule { border-top: 1.5px dashed #1e1e1e; height: 0; opacity: .85; }
-.r-meta { font-size: .8125rem; }
-.r-title { font-family: var(--font-heading); font-weight: 700; font-size: 2rem; line-height: 1.1; letter-spacing: 0; text-transform: none; padding: .3rem 0; }
-.r-value { font-size: .875rem; line-height: 1.5; text-transform: none; overflow-wrap: anywhere; padding: .2rem 0; }
-.r-thanks { font-size: .8125rem; margin-top: .4rem; }
-.barcode { height: 3.1rem; margin: auto 0 0; background: repeating-linear-gradient(90deg, #1e1e1e 0 2px, transparent 2px 4px, #1e1e1e 4px 5px, transparent 5px 8px, #1e1e1e 8px 11px, transparent 11px 12px, #1e1e1e 12px 13px, transparent 13px 17px); }
-@media (prefers-reduced-motion: reduce) { .receipt { transition: none; } .receipt:hover, .receipt:focus-visible { transform: rotate(var(--tilt)) scale(1.04); } }
-
-#contact-dialog .receipt-paper, #contact-dialog .receipt-paper * { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace; }
-#contact-dialog .receipt-paper .r-title { font-family: var(--font-heading); }
-.receipt-paper { min-height: 29rem; }
-@media (max-width: 640px) {
-  .receipts { padding-top: 4.5rem; gap: 2.25rem; }
-  .receipt { width: min(66vw, 260px); }
-  .receipt-paper { min-height: 21rem; }
-}
+.contact-buttons { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: clamp(1.25rem, 3vw, 2.5rem); padding: 2.5rem 0 1rem; }
+.contact-btn { --hover: #e89145; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; box-sizing: border-box; width: min(84vw, 340px); min-height: 11rem; padding: 1.5rem 1.6rem;
+  background: #d9d9d9; color: #000; text-decoration: none; border-radius: 0;
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), background-color .25s ease; }
+.contact-btn.c2 { --hover: #df4f9a; }
+.contact-btn:hover, .contact-btn:focus-visible { transform: scale(1.06); background: var(--hover); }
+.contact-btn:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+.c-title { font-family: var(--font-heading); font-weight: 700; font-size: 2.25rem; line-height: 1.1; }
+.c-link { font-family: var(--font-sans); font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+#contact-dialog .c-title { font-family: var(--font-heading); }
+@media (prefers-reduced-motion: reduce) { .contact-btn { transition: none; } .contact-btn:hover, .contact-btn:focus-visible { transform: none; } }
