@@ -446,8 +446,8 @@ body { background: #000; }
 .intro .menu-link.egg-link {
   color: transparent; text-decoration: none; cursor: pointer;
   background-image: linear-gradient(90deg,
-    #e37474 0%, #e89145 8%, #b084d1 16%, #e46dab 24%, #e89145 32%, #e37474 40%, #b084d1 48%,
-    #e37474 50%, #e37474 100%);
+    #df5f5f 0%, #e89145 8%, #9256c0 16%, #df4f9a 24%, #e89145 32%, #df5f5f 40%, #9256c0 48%,
+    #df5f5f 50%, #df5f5f 100%);
   background-size: 200% 100%; background-position: 100% 50%;
   -webkit-background-clip: text; background-clip: text;
   opacity: 0; filter: blur(8px);
@@ -458,25 +458,36 @@ body { background: #000; }
   transition: opacity 1.5s ease-out, filter 1.5s ease-out, background-position 1.5s ease-out;
 }
 
-/* Hover / keyboard focus on a project: the text side turns deep purple (white text = 11.9:1 contrast) */
 .work-text { transition: background-color .25s ease, color .25s ease; }
-.work-item:hover .work-text, .work-item:focus-within .work-text { background: #4a2370; color: #fff; }
-.work-item:hover .work-text .result, .work-item:hover .work-text .result-sub, .work-item:hover .work-text .go,
-.work-item:focus-within .work-text .result, .work-item:focus-within .work-text .result-sub, .work-item:focus-within .work-text .go { color: #fff; }
-.work-item:hover .work-text .go:hover, .work-item:focus-within .work-text .go:hover { color: #fff; }
-.work-item .go:focus-visible { outline: 3px solid #ffd479; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .work-text { transition: none; } }
 
 /* ---- Resting state is dimmer; each project gets its own hover color; the right side scrolls ---- */
-.work-text { background: #d6d6d6; color: #000; }
+.work-text { background: #d9d9d9; color: #000; }
 .work-card img { filter: brightness(.72); transition: filter .25s ease; }
 .work-item:hover .work-card img, .work-item:focus-within .work-card img { filter: none; opacity: 1; }
-.work-item { --hover: #4a2370; flex: 0 0 auto; min-height: clamp(20rem, 50vh, 32rem); }
-.work-item:nth-of-type(4n+2) { --hover: #0b4f4a; }
-.work-item:nth-of-type(4n+3) { --hover: #7a1f3d; }
-.work-item:nth-of-type(4n+4) { --hover: #1f3a73; }
-.work-item:hover .work-text, .work-item:focus-within .work-text { background: var(--hover); color: #fff; }
+.work-item { --hover: #e89145; --hover-text: #000; flex: 0 0 auto; min-height: clamp(20rem, 50vh, 32rem); }
+.work-item:nth-of-type(4n+2) { --hover: #df4f9a; --hover-text: #000; }
+.work-item:nth-of-type(4n+3) { --hover: #9256c0; --hover-text: #fff; }
+.work-item:nth-of-type(4n+4) { --hover: #df5f5f; --hover-text: #000; }
+.work-item:hover .work-text, .work-item:focus-within .work-text { background: var(--hover); color: var(--hover-text); }
+.work-item:hover .work-text .result, .work-item:hover .work-text .result-sub, .work-item:hover .work-text .go, .work-item:focus-within .work-text .result, .work-item:focus-within .work-text .result-sub, .work-item:focus-within .work-text .go { color: var(--hover-text); }
 .work-item:last-of-type { border-bottom: 4px solid #000; }
-.work-more { background: #d6d6d6; color: #000; padding: clamp(1.5rem, 3vw, 3rem); min-height: 14rem; font-family: var(--font-sans); font-size: clamp(1rem, 1.5vw, 1.25rem); }
+.work-more { background: #d9d9d9; color: #000; padding: clamp(1.5rem, 3vw, 3rem); min-height: 14rem; font-family: var(--font-sans); font-size: clamp(1rem, 1.5vw, 1.25rem); }
 .work-more p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .work-card img { transition: none; } }
+
+/* Palette = the Figma file only: black, white, #d9d9d9, #1e1e1e, and the four name colors */
+.work-item .go:focus-visible, .intro .menu-link:focus-visible, .footer-legal a:focus-visible, .footer-email:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px #000; }
+
+/* Elegant underlines: hairline, set well below the letters, thickening gently on hover */
+.intro .menu-link, .work-text .go, .footer-legal a {
+  text-decoration-line: underline; text-decoration-style: solid; text-decoration-color: currentColor;
+  text-decoration-thickness: 1px; text-underline-offset: .3em; text-decoration-skip-ink: auto;
+  transition: text-decoration-thickness .2s ease, text-underline-offset .2s ease;
+}
+.intro .menu-link:hover, .intro .menu-link:focus-visible, .work-text .go:hover, .work-text .go:focus-visible, .footer-legal a:hover {
+  text-decoration-thickness: 2px; text-underline-offset: .36em;
+}
+.footer-email { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; text-decoration-color: transparent; transition: text-decoration-color .2s ease; }
+.footer-email:hover, .footer-email:focus-visible { text-decoration-color: currentColor; }
+@media (prefers-reduced-motion: reduce) { .intro .menu-link, .work-text .go, .footer-legal a { transition: none; } }
