@@ -662,7 +662,7 @@ html::-webkit-scrollbar-thumb { background: #fff; }
 .work-card::before { display: none; }
 .work-card img { position: absolute; inset: auto; left: 50%; transform: translateX(-50%); height: auto; filter: none; opacity: 1; object-fit: contain; }
 .work-item:nth-of-type(1) .work-card img { top: 14%; width: auto; height: 72%; }
-.work-item:nth-of-type(2) .work-card img { top: 24%; width: 52.5%; height: auto; }
+.work-item:nth-of-type(2) .work-card img { top: 14%; width: auto; height: 72%; }
 .work-item:hover .work-card img, .work-item:focus-within .work-card img { filter: none; }
 .scroll-squiggle { display: none; }
 
