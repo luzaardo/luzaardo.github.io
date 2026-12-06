@@ -405,8 +405,6 @@ body { background: #000; }
 .intro .menu { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(.4rem, 1.4vw, 1.25rem); padding: 0; margin: 0; list-style: none; }
 .intro .menu-link { font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1.4; letter-spacing: 0; text-transform: none; color: #fff; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: .12em; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; }
 .intro .menu-link:hover { text-decoration-thickness: 2px; }
-.intro .menu-link.egg-link { opacity: .13; filter: none; transition: opacity 1s ease; }
-.intro .menu-link.egg-link.shown, .intro .menu-link.egg-link:focus-visible { opacity: 1; }
 .work, .work-text { background: #fff; color: #000; }
 .work-item, .work-item.reverse { border-bottom: 4px solid #000; }
 .work-item:last-child { border-bottom: 0; }
@@ -443,3 +441,28 @@ body { background: #000; }
 }
 .work-text .result, .work-text .result-sub { text-align: inherit; }
 .site-footer, .site-footer * { letter-spacing: 0; }
+
+/* Playground easter egg: same behavior and timing as before, now in the heading typeface with the name's colors */
+.intro .menu-link.egg-link {
+  color: transparent; text-decoration: none; cursor: pointer;
+  background-image: linear-gradient(90deg,
+    #e37474 0%, #e89145 8%, #b084d1 16%, #e46dab 24%, #e89145 32%, #e37474 40%, #b084d1 48%,
+    #e37474 50%, #e37474 100%);
+  background-size: 200% 100%; background-position: 100% 50%;
+  -webkit-background-clip: text; background-clip: text;
+  opacity: 0; filter: blur(8px);
+  transition: opacity 1s ease, filter 1s ease, background-position 1s ease;
+}
+.intro .menu-link.egg-link.shown, .intro .menu-link.egg-link:focus-visible {
+  opacity: 1; filter: none; background-position: 0% 50%;
+  transition: opacity 1.5s ease-out, filter 1.5s ease-out, background-position 1.5s ease-out;
+}
+
+/* Hover / keyboard focus on a project: the text side turns deep purple (white text = 11.9:1 contrast) */
+.work-text { transition: background-color .25s ease, color .25s ease; }
+.work-item:hover .work-text, .work-item:focus-within .work-text { background: #4a2370; color: #fff; }
+.work-item:hover .work-text .result, .work-item:hover .work-text .result-sub, .work-item:hover .work-text .go,
+.work-item:focus-within .work-text .result, .work-item:focus-within .work-text .result-sub, .work-item:focus-within .work-text .go { color: #fff; }
+.work-item:hover .work-text .go:hover, .work-item:focus-within .work-text .go:hover { color: #fff; }
+.work-item .go:focus-visible { outline: 3px solid #ffd479; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .work-text { transition: none; } }
