@@ -46,7 +46,19 @@ def check(html):
 
 def refresh_also(page_names=('project-1', 'project-2')):
     index = open(R + 'index.html').read()
-    cards = {m.group(1): m.group(0) for m in re.finditer(r'<a class="project" href="(project-\d\.html)">.*?</a>', index, re.S)}
+    # Home page rows -> the small square card shown at the bottom of each project page
+    cards = {}
+    for m in re.finditer(r'<article class="work-item[^"]*" data-also-img="([^"]+)">(.*?)</article>', index, re.S):
+        img, body = m.group(1), m.group(2)
+        href = re.search(r'href="(project-\d\.html)"', body).group(1)
+        num = re.search(r'project-(\d)', href).group(1)
+        tags = re.search(r'<ul class="tags".*?</ul>', body, re.S).group(0)
+        title = re.search(r'<h2 class="result">(.*?)</h2>', body, re.S).group(1)
+        sub = re.search(r'<p class="result-sub">(.*?)</p>', body, re.S).group(1)
+        cards[href] = (f'<a class="project" href="{href}">\n        <span class="sr-only">Project {num}: </span>\n'
+            f'        <div class="project-card" aria-hidden="true"><img src="images/{img}-960.webp" srcset="images/{img}-480.webp 480w, images/{img}-960.webp 960w" '
+            f'sizes="(max-width: 760px) 100vw, 448px" width="960" height="960" alt="" loading="lazy" decoding="async"></div>\n        {tags}\n'
+            f'          <div class="result">{title}</div>\n          <p class="result-sub">{sub}</p>\n      </a>')
     for name in page_names:
         other = 'project-2.html' if name == 'project-1' else 'project-1.html'
         card = cards.get(other)
