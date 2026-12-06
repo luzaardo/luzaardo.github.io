@@ -567,3 +567,10 @@ html::-webkit-scrollbar-thumb { background: #fff; }
 .work::-webkit-scrollbar-thumb, .work::-webkit-scrollbar-thumb:hover {
   background-color: #fff; border: solid transparent; border-width: 0 6px 0 9px; background-clip: padding-box; min-height: 48px;
 }
+
+/* Chrome/Safari ignore ::-webkit-scrollbar when the standard properties are set, so only Firefox gets those */
+.work, html { scrollbar-width: auto; scrollbar-color: auto; }
+@supports not selector(::-webkit-scrollbar) {
+  .work, html { scrollbar-width: thin; scrollbar-color: #fff #000; }
+}
+.intro { scrollbar-width: none; }
