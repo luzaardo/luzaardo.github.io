@@ -316,21 +316,39 @@
       });
     })();
 
-    // Project preview video: plays (first 5 seconds, looping) inside the drawing square while the project is hovered or focused.
-    // Not on touch screens, and not for people who asked their device to reduce motion.
+    // Project preview videos. Hover or keyboard focus: the video plays (looping) over the drawing.
+    // On its own: every few seconds one visible project plays its 5-second preview once, so people see what it is about without hovering.
+    // Skipped for people who asked their device to reduce motion.
     (function () {
-      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
       const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-      document.querySelectorAll('.work-item').forEach(item => {
+      const items = [...document.querySelectorAll('.work-item')].filter(i => i.querySelector('.card-video'));
+      const visible = new Set(), held = new Set();
+      const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)), { threshold: 0.6 }) : null;
+      function begin(item, loop) {
+        if (calm.matches) return;
         const v = item.querySelector('.card-video');
-        if (!v) return;
-        const play = () => { if (!canHover.matches || calm.matches) return; v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); item.classList.add('playing'); };
-        const stop = () => { item.classList.remove('playing'); v.pause(); };
-        item.addEventListener('mouseenter', play);
-        item.addEventListener('mouseleave', stop);
-        item.addEventListener('focusin', play);
-        item.addEventListener('focusout', e => { if (!item.contains(e.relatedTarget)) stop(); });
+        v.loop = loop; v.currentTime = 0;
+        const p = v.play(); if (p && p.catch) p.catch(() => {});
+        item.classList.add('playing');
+      }
+      function end(item) { item.classList.remove('playing'); item.querySelector('.card-video').pause(); }
+      items.forEach(item => {
+        const v = item.querySelector('.card-video');
+        if (io) io.observe(item);
+        v.addEventListener('ended', () => { if (!held.has(item)) item.classList.remove('playing'); });
+        const on = () => { held.add(item); begin(item, true); };
+        const off = () => { held.delete(item); end(item); };
+        item.addEventListener('mouseenter', on);
+        item.addEventListener('mouseleave', off);
+        item.addEventListener('focusin', on);
+        item.addEventListener('focusout', e => { if (!item.contains(e.relatedTarget)) off(); });
       });
+      function tick() {
+        const ready = items.filter(i => (io ? visible.has(i) : true) && !held.has(i) && !i.classList.contains('playing'));
+        if (!document.hidden && !calm.matches && ready.length) begin(ready[Math.floor(Math.random() * ready.length)], false);
+        setTimeout(tick, 4000 + Math.random() * 6000);
+      }
+      setTimeout(tick, 1800 + Math.random() * 1500);
     })();
 
     // Scroll squiggle: slides down the right edge in step with the scrolling projects (wide screens only)
