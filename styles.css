@@ -491,3 +491,11 @@ body { background: #000; }
 .footer-email { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; text-decoration-color: transparent; transition: text-decoration-color .2s ease; }
 .footer-email:hover, .footer-email:focus-visible { text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { .intro .menu-link, .work-text .go, .footer-legal a { transition: none; } }
+
+/* Arrow on the project links: nudges right when the project is hovered or focused */
+.work-text .go { gap: .5rem; text-decoration: none; }
+.work-text .go .go-label { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; text-decoration-color: currentColor; transition: text-decoration-thickness .2s ease, text-underline-offset .2s ease; }
+.work-text .go:hover .go-label, .work-text .go:focus-visible .go-label { text-decoration-thickness: 2px; text-underline-offset: .36em; }
+.go-arrow { width: 1.1em; height: 1.1em; flex: none; transform: translateX(0); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.work-item:hover .go-arrow, .work-item:focus-within .go-arrow { transform: translateX(.45em); }
+@media (prefers-reduced-motion: reduce) { .go-arrow { transition: none; } .work-item:hover .go-arrow, .work-item:focus-within .go-arrow { transform: none; } }
