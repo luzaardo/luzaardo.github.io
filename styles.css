@@ -605,3 +605,8 @@ html::-webkit-scrollbar-thumb { background: #fff; }
   .intro .menu-link { font-size: 32px; line-height: 44px; min-height: 44px; }
 }
 @media (max-width: 860px) { .intro .menu { gap: .5rem; } .intro .menu-link { font-size: 1.75rem; } }
+
+/* Footer links turn the palette pink on hover / focus (5.7:1 on black) */
+.footer-email, .footer-legal a { transition: color .2s ease, text-decoration-color .2s ease, text-decoration-thickness .2s ease; }
+.footer-email:hover, .footer-email:focus-visible, .footer-legal a:hover, .footer-legal a:focus-visible { color: #df4f9a; }
+@media (prefers-reduced-motion: reduce) { .footer-email, .footer-legal a { transition: none; } }
