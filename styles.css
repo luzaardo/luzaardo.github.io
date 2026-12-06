@@ -552,3 +552,12 @@ html::-webkit-scrollbar-track { background: #000; }
 .work::-webkit-scrollbar-thumb:hover { background: #000; }
 html::-webkit-scrollbar-thumb { background: #3a3a3a; }
 @media (prefers-reduced-motion: reduce) { .work { scroll-behavior: auto; scroll-snap-type: none; } }
+
+/* Scrollbar: black track, white bar. The static left side has none. */
+.work { scrollbar-color: #fff #000; }
+.work::-webkit-scrollbar-track { background: #000; }
+.work::-webkit-scrollbar-thumb, .work::-webkit-scrollbar-thumb:hover { background: #fff; }
+html { scrollbar-color: #fff #000; }
+html::-webkit-scrollbar-thumb { background: #fff; }
+.intro { scrollbar-width: none; -ms-overflow-style: none; }
+.intro::-webkit-scrollbar { display: none; width: 0; height: 0; }
