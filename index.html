@@ -56,7 +56,7 @@
   </main>
 
   <footer class="site-footer">
-    <a class="footer-email" href="mailto:valentinaluzardoprieto@gmail.com">valentinaluzardoprieto@gmail.com</a>
+    <button type="button" class="footer-email" id="footer-email" data-email="valentinaluzardoprieto@gmail.com">valentinaluzardoprieto@gmail.com</button>
     <p class="footer-legal">&copy; Valentina Luzardo 2026 <a href="privacy.html">Privacy</a></p>
     <div class="footer-note">
       <h2>Currently</h2>
@@ -297,6 +297,43 @@
     })();
 
     // Back to top arrow: shows after scrolling down; jumps to the top and moves keyboard focus there.
+    // Footer email: a small tag follows the mouse saying "Copy email"; after a click it says "Copied!".
+    (function () {
+      const b = document.getElementById('footer-email');
+      if (!b) return;
+      const email = b.dataset.email;
+      const tag = document.createElement('div');
+      tag.className = 'copy-tag'; tag.setAttribute('aria-hidden', 'true'); tag.textContent = 'Copy email';
+      document.body.appendChild(tag);
+      let timer = null, copied = false, over = false;
+      const place = (x, y) => {
+        const w = tag.offsetWidth, h = tag.offsetHeight;
+        tag.style.left = Math.max(6, Math.min(x + 16, innerWidth - w - 6)) + 'px';
+        tag.style.top = Math.max(6, Math.min(y + 18, innerHeight - h - 6)) + 'px';
+      };
+      const show = (x, y) => { tag.classList.add('on'); place(x, y); };
+      const hide = () => { if (!copied) tag.classList.remove('on'); };
+      const atButton = () => { const r = b.getBoundingClientRect(); show(r.left, r.top - 44); };
+      b.addEventListener('mouseenter', (e) => { over = true; show(e.clientX, e.clientY); });
+      b.addEventListener('mousemove', (e) => place(e.clientX, e.clientY));
+      b.addEventListener('mouseleave', () => { over = false; hide(); });
+      b.addEventListener('focus', () => { if (b.matches(':focus-visible')) atButton(); });
+      b.addEventListener('blur', hide);
+      b.addEventListener('click', async (e) => {
+        try { await navigator.clipboard.writeText(email); }
+        catch (err) {
+          const t = document.createElement('textarea'); t.value = email; t.style.position = 'fixed'; t.style.opacity = '0';
+          document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e2) {} t.remove();
+        }
+        copied = true; tag.textContent = 'Copied. Talk soon!';
+        if (e.detail === 0 || !over) atButton(); else tag.classList.add('on');
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          copied = false; tag.textContent = 'Copy email';
+          if (!over && !b.matches(':focus-visible')) tag.classList.remove('on');
+        }, 1800);
+      });
+    })();
     // On wide screens only the right-hand side scrolls, so the arrow follows that side; on phones it follows the page.
     (function () {
       const btn = document.getElementById('to-top-btn');

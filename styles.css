@@ -843,3 +843,9 @@ body.about-page { background: #000; color: #fff; margin: 0; font-family: var(--f
   .about-now { position: absolute; top: 755px; left: 0; width: 700px; font-size: 20px; line-height: 1.25; }
   .about-page br.d { display: inline; }
 }
+
+/* Footer email is a copy button; the floating tag follows the mouse */
+button.footer-email { background: none; border: 0; padding: 0; margin: 0; font-family: var(--font-heading); cursor: pointer; text-align: left; border-radius: 0; -webkit-appearance: none; appearance: none; }
+.copy-tag { position: fixed; z-index: 1000; left: 0; top: 0; pointer-events: none; background: #fff; color: #000; border: 1px solid #000; border-radius: 0; padding: 7px 12px; font-family: var(--font-sans, "Instrument Sans", sans-serif); font-size: 14px; line-height: 1; white-space: nowrap; opacity: 0; transition: opacity .12s ease; box-shadow: 0 0 0 1px #fff; }
+.copy-tag.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .copy-tag { transition: none; } }
