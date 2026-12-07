@@ -913,3 +913,18 @@ button.footer-email { background: none; border: 0; padding: 0; margin: 0; font-f
   .about-now { position: static; width: auto; font-size: 16px; line-height: 1.55; }
 }
 .about-body p, .about-now { text-wrap: pretty; }
+
+/* Postpartum project (the top one): its text panel turns solid brand purple on hover or keyboard focus.
+   White text on #9256c0 keeps readable contrast (the black text would be too faint). */
+.work-item:first-child .work-text { transition: background-color .25s ease, color .25s ease; }
+.work-item:first-child:hover .work-text, .work-item:first-child:focus-within .work-text { background: #9256c0; }
+.work-item:first-child:hover .work-text :is(.result, .result-sub, .go, .tags li),
+.work-item:first-child:focus-within .work-text :is(.result, .result-sub, .go, .tags li) { color: #fff; border-color: #fff; }
+.work-item:first-child:hover .work-text .go, .work-item:first-child:focus-within .work-text .go { border: 0; }
+@media (prefers-reduced-motion: reduce) { .work-item:first-child .work-text { transition: none; } }
+
+/* Bocabox project (the second one): its text panel turns solid brand orange on hover or keyboard focus.
+   Black text stays on orange because it has strong contrast. */
+.work-item.reverse .work-text { transition: background-color .25s ease; }
+.work-item.reverse:hover .work-text, .work-item.reverse:focus-within .work-text { background: #e89145; }
+@media (prefers-reduced-motion: reduce) { .work-item.reverse .work-text { transition: none; } }
