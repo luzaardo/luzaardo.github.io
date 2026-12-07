@@ -849,3 +849,67 @@ button.footer-email { background: none; border: 0; padding: 0; margin: 0; font-f
 .copy-tag { position: fixed; z-index: 1000; left: 0; top: 0; pointer-events: none; background: #fff; color: #000; border: 1px solid #000; border-radius: 0; padding: 7px 12px; font-family: var(--font-sans, "Instrument Sans", sans-serif); font-size: 14px; line-height: 1; white-space: nowrap; opacity: 0; transition: opacity .12s ease; box-shadow: 0 0 0 1px #fff; }
 .copy-tag.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .copy-tag { transition: none; } }
+
+/* =====================================================================
+   Alignment pass: one inset (48px on desktop, 24px / 40px on small screens),
+   even spacing in the left column, squiggle centred in its gutter,
+   footer lined up with the columns above. Colors and artwork unchanged.
+   ===================================================================== */
+@media (min-width: 861px) and (min-height: 560px) {
+  /* left column: an even, 8-based rhythm */
+  .intro { padding-top: 78px; }
+  .intro h1 { margin: 0 0 32px; }
+  .intro .subtitle { max-width: 360px; margin: 0 0 8px; text-wrap: balance; }
+  .learn-more { margin-bottom: 48px; }
+  .intro .menu { gap: 32px; }
+
+  /* project text blocks: same space on all four sides */
+  .work-text { padding: 48px; }
+  .work-more { padding: 48px; }
+
+  /* squiggle: centred in the gutter to the right of the tiles */
+  .scroll-squiggle img { left: 0; right: 0; margin-inline: auto; }
+
+  /* footer sits on the same grid: email under the left column's centre line,
+     legal and "Currently" on the same inner edges as the text blocks */
+  .site-footer { grid-template-columns: 620px 1080px 142px; gap: 0; padding: 0; }
+  .footer-email { grid-column: 1; grid-row: 1; justify-self: center; }
+  .footer-legal { grid-column: 2; grid-row: 1; justify-self: start; margin-left: 48px; }
+  .footer-note { grid-column: 2; grid-row: 1; justify-self: end; margin-right: 48px; }
+}
+
+/* phones and small windows: one side margin everywhere */
+@media (max-width: 860px), (max-height: 559px) {
+  :root { --edge: 40px; }
+  .intro { padding-left: var(--edge); padding-right: var(--edge); }
+  .intro .subtitle { max-width: 30rem; text-wrap: pretty; }
+  .work-text { padding: 28px var(--edge) 32px; }
+  .work-more { padding: 32px var(--edge); }
+  .site-footer { padding-left: var(--edge); padding-right: var(--edge); }
+}
+@media (max-width: 600px) { :root { --edge: 24px; } }
+
+/* =====================================================================
+   About page alignment pass: smaller, easier-to-read text in short
+   paragraphs; photo and text share the same top and bottom edges;
+   equal side margins. Colors, fonts and artwork unchanged.
+   ===================================================================== */
+.about-page br.d { display: none; }
+.about-back { top: 24px; left: 24px; }
+.about-stage { padding: 6.25rem var(--edge, 24px) 3rem; }
+.about-title { font-size: 2.5rem; line-height: 1; margin: 0 0 1.25rem; }
+.about-body p { font-size: 1rem; line-height: 1.6; margin: 0; }
+.about-body p + p { margin-top: .875rem; }
+.about-currently { font-size: 1.625rem; line-height: 1.1; margin: 2.25rem 0 .5rem; }
+.about-now { font-size: .9375rem; line-height: 1.6; }
+@media (min-width: 861px) and (min-height: 560px) {
+  .about-photo { left: 133px; top: 177px; }
+  .about-text { left: 747px; top: 177px; width: 560px; height: 670px; display: flex; flex-direction: column; }
+  .about-title { position: static; font-size: 64px; line-height: 1; margin: -8px 0 24px; }
+  .about-body { position: static; width: auto; }
+  .about-body p { font-size: 20px; line-height: 1.55; }
+  .about-body p + p { margin-top: 14px; }
+  .about-currently { position: static; font-size: 32px; line-height: 1.1; margin: auto 0 12px; }
+  .about-now { position: static; width: auto; font-size: 16px; line-height: 1.55; }
+}
+.about-body p, .about-now { text-wrap: pretty; }
