@@ -30,7 +30,7 @@
 /* Image placeholders: every image keeps 8px corners */
 .img-slot {
   position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0;
-  background: linear-gradient(135deg, rgba(119,143,229,.10), rgba(248,164,130,.07) 50%, rgba(63,163,151,.10)), var(--panel);
+  background: var(--panel);
   border: 1px solid var(--line);
 }
 .img-slot[data-ratio="16/9"] { aspect-ratio: 16 / 9; }
@@ -56,7 +56,7 @@
 /* Hero (project header) */
 .hero { position: relative; overflow: hidden; border-radius: 0; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(26rem, 58cqi, 38rem); background: var(--panel); border: 1px solid var(--line); }
 .hero > .img-slot { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 0; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(0deg, rgba(11,11,11,.88) 0%, rgba(11,11,11,.55) 45%, rgba(11,11,11,.15) 100%); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(0,0,0,.6); }
 .hero-inner { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 1.1rem; padding: clamp(1.25rem, 4.5cqi, 3rem); }
 .hero .tags { margin: 0; }
 .hero .tags li { background: rgba(11,11,11,.55); color: var(--body); border-color: rgba(255,255,255,.28); }
@@ -71,7 +71,7 @@
 /* Key results */
 .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 2rem; }
 .metric { display: flex; flex-direction: column; gap: .5rem; padding-top: 1rem; position: relative; min-width: 0; }
-.metric::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, #778fe5, #a499e8, #d891b3, #f8a482, #fcb25b, #61d493, #3fa397); opacity: .7; }
+.metric::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: #e89145; }
 .metric .num { font-family: var(--font-serif); font-size: clamp(2rem, 4.5cqi + .4rem, 3.25rem); line-height: 1; color: var(--text); }
 .metric .desc { font-family: var(--font-sans); font-size: .9375rem; line-height: 1.4; color: var(--muted); }
 @container case (max-width: 700px) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -105,3 +105,89 @@
 .home-link a:hover { color: var(--text); }
 
 .case-body h2, .case-body h3, .case-body h3.label, .case-body .hero h1 { font-family: var(--font-heading); font-weight: 400; letter-spacing: 0; }
+
+/* =====================================================================
+   Match the home page: pure black, white text, #d9d9d9 secondary text and
+   rules, #1e1e1e panels, the name-gradient colors as the only accents,
+   Playfair Bold headings and Instrument Sans body. Sharp corners.
+   ===================================================================== */
+:root { --bg: #000; --panel: #1e1e1e; --text: #fff; --muted: #d9d9d9; --line: #d9d9d9; --body: #fff; --dim: #d9d9d9; --focus: #fff; }
+body { background: #000; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px #000; }
+
+/* headings, numbers and the closing line: Playfair Bold */
+.case-body h2, .case-body h3, .case-body h3.label, .case-body .hero h1,
+.metric .num, .case-body p.closing, .also .result { font-family: var(--font-heading); font-weight: 700; letter-spacing: 0; }
+.case-body p, .case-body li, .case-body figcaption, .meta .t, .meta .v, .metric .desc, .goal p, .note p, .eyebrow, .home-link a { font-family: var(--font-sans); }
+.eyebrow { color: #d9d9d9 !important; }
+.case-body li::marker { color: #d9d9d9; }
+
+/* panels and image placeholders: flat #1e1e1e, no tinted gradients */
+.img-slot { background: #1e1e1e; border: 0; }
+.img-slot:not(:has(img))::after { color: #d9d9d9; }
+.img-slot[data-fit="contain"] img { background: #1e1e1e; }
+.hero { background: #1e1e1e; border: 0; }
+.hero::before { background: rgba(0,0,0,.6); }
+.hero .tags li { background: rgba(0,0,0,.55); color: #fff; border-color: #d9d9d9; }
+.case-body .hero-sub { color: #fff; }
+.meta { border-top-color: #d9d9d9; }
+.note { background: #1e1e1e; border: 0; }
+.also .project-card { background: #1e1e1e; border: 0; }
+
+/* result bars: one solid palette color */
+.metric::before { background: #e89145; opacity: 1; }
+
+
+/* =====================================================================
+   Story layout (both project pages). A short label sits in a left column and
+   the content in a wider right column, so the full page width is used.
+   Plain headings, short paragraphs, numbered steps. Flat palette colors only.
+   ===================================================================== */
+.story { gap: clamp(3rem, 6vw, 5rem); max-width: 72rem; }
+.story > section.head { gap: 1rem; }
+.story > section.head > :where(.eyebrow, h1, .lede) { max-width: 52rem; margin-inline: 0; }
+.case-body.story h1 { font-family: var(--font-heading); font-weight: 700; font-size: clamp(2.25rem, 6cqi + .5rem, 4rem); line-height: 1.05; text-wrap: balance; color: #fff; }
+.story .lede { font-size: clamp(1.125rem, 1.4cqi + .7rem, 1.5rem); line-height: 1.4; color: #fff; text-wrap: pretty; }
+.story > section.wide > * { max-width: none; width: 100%; margin: 0; }
+
+.story .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 2rem; margin: 0; border-top: 1px solid #d9d9d9; padding-top: 1.25rem; }
+.story .facts > div { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.story .facts dt { font-family: var(--font-sans); font-weight: 700; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: #d9d9d9; }
+.story .facts dd { margin: 0; font-family: var(--font-sans); font-size: 1rem; line-height: 1.4; color: #fff; }
+@container case (max-width: 640px) { .story .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* label column + content column */
+.story > section.row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.5rem 3rem; border-top: 1px solid #d9d9d9; padding-top: 1.5rem; }
+.story .side { align-self: start; position: sticky; top: 1.5rem; }
+.story .side .eyebrow { max-width: none; margin: 0; color: #fff !important; }
+.story .main { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+.story .main > * { max-width: none; width: 100%; margin: 0; }
+.story .main > :where(p, ul, ol) { max-width: 42rem; }
+.story .main h2 { font-size: clamp(1.5rem, 2.4cqi + .8rem, 2.25rem); }
+.story .main h3 { font-size: clamp(1.25rem, 1.4cqi + .8rem, 1.5rem); }
+.story .main h3.label { font-family: var(--font-heading); font-size: 1.25rem; }
+.story .main .sub-label { margin-top: .5rem; }
+@container case (max-width: 760px) {
+  .story > section.row { grid-template-columns: minmax(0, 1fr); }
+  .story .side { position: static; }
+}
+
+.story .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+.story .scenarios { list-style: none; padding: 0; gap: 1rem; }
+.story .scenarios li { border-left: 4px solid #df5f5f; padding-left: 1rem; }
+.story .scenarios li:nth-child(2) { border-left-color: #e89145; }
+.story .scenarios li:nth-child(3) { border-left-color: #df4f9a; }
+.story .scenarios b { display: block; font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: #d9d9d9; font-weight: 700; }
+.story .scenarios strong { font-size: 1.125rem; }
+.story .step { display: flex; flex-direction: column; gap: .75rem; padding-top: .5rem; }
+.story .step > .n { font-family: var(--font-heading); font-weight: 700; font-size: 2rem; line-height: 1; color: #df5f5f; }
+.story .step:nth-of-type(2) > .n { color: #e89145; }
+.story .step:nth-of-type(3) > .n { color: #df4f9a; }
+.story .step > p { max-width: 42rem; }
+.story .outcomes { list-style: none; padding: 0; gap: 1.25rem; }
+.story .outcomes b { display: block; font-family: var(--font-heading); font-size: 1.375rem; line-height: 1.2; margin-bottom: .25rem; }
+.story .goals { max-width: none; }
+.story p.closing { text-align: left; }
+.also .project-card::before { display: none; }
+.also .project-card img { opacity: 1; }
+.case-body.story .side h2.eyebrow { font-family: var(--font-sans); font-weight: 700; font-size: .875rem; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; color: #fff !important; }
