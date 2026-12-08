@@ -517,3 +517,109 @@ body:has(.case-body) .story.article .a-head #back.btn { grid-column: 1; grid-row
   body:has(.case-body) .story.article .a-head #back.btn { position: static; margin: calc(var(--h1) * .52 - 28px) 0 0 -12px; }
 }
 @media (min-width: 1400px) { body:has(.case-body) .story.article .a-head #back.btn { left: calc(50% - 50vw + clamp(3rem, 5vw, 6rem) - 12px); } }
+
+/* ===== Cookbook layout: a quiet two-column spread — title and details in a narrow margin column, a short reading column beside it ===== */
+.story.article.cb { gap: 0; max-width: 62rem; --h1: clamp(2rem, 3.2vw, 2.75rem); }
+.cb .a-spread { display: grid; grid-template-columns: 17rem minmax(0, 34rem); column-gap: 4.5rem; justify-content: center; padding-top: 3.5rem; position: relative; width: 100%; }
+.cb .a-side { display: flex; flex-direction: column; gap: 1.75rem; position: sticky; top: 2.5rem; align-self: start; min-width: 0; }
+.cb .a-label { font-family: var(--font-sans); font-weight: 600; font-size: .6875rem; line-height: 1; letter-spacing: .14em; text-transform: uppercase; color: #1e1e1e; margin: 0 0 -.75rem; }
+.cb .a-title { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.case-body.cb .a-title h1 { font-family: var(--font-heading); font-weight: 400; font-size: var(--h1); line-height: 1.1; max-width: none; text-wrap: balance; color: #000; margin: 0; }
+body:has(.case-body.cb) .cb #back.btn { position: static; margin: 0 0 0 -12px; background: transparent; color: #000; width: 56px; height: 56px; padding: 0; border: 0; }
+body:has(.case-body.cb) .cb #back.btn:hover, body:has(.case-body.cb) .cb #back.btn:focus-visible { background: transparent; color: #9256c0; }
+body:has(.reel.web) .cb #back.btn:hover, body:has(.reel.web) .cb #back.btn:focus-visible { color: #e89145; }
+
+/* details: small tracked labels over plain values, no lines or boxes */
+.cb dl.a-details { display: flex; flex-direction: column; gap: .9rem; margin: 0; padding: 0; border: 0; }
+.cb dl.a-details > div { display: flex; flex-direction: column; gap: .15rem; }
+.cb dl.a-details dt { font-family: var(--font-sans); font-weight: 600; font-size: .6875rem; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase; color: #1e1e1e; }
+.cb dl.a-details dd { margin: 0; font-family: var(--font-sans); font-size: .9375rem; line-height: 1.4; color: #000; }
+
+/* reading column */
+.cb .a-main { display: flex; flex-direction: column; min-width: 0; }
+.cb .a-main > .lede { font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.55; color: #000; margin: 0 0 4rem; max-width: none; }
+.cb .blk { margin: 0 0 3.5rem; scroll-margin-top: 2rem; }
+.cb .t { display: block; }
+.cb .t > * { max-width: none; }
+.cb .t > h2.eyebrow { font-family: var(--font-sans); font-weight: 600; font-size: .6875rem; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase; color: #1e1e1e !important; margin: 0 0 .9rem; }
+.cb .t p { font-family: var(--font-sans); font-size: 1rem; line-height: 1.65; color: #000; margin: 0 0 1rem; }
+.cb .t p:last-child { margin-bottom: 0; }
+
+/* problem: plain run-in statements */
+.cb .scenarios { list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; }
+.cb .scenarios li { border: 0; padding: 0; display: block; }
+.cb .scenarios b { display: block; font-family: var(--font-sans); font-weight: 600; font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: #1e1e1e; margin-bottom: .15rem; }
+.cb .scenarios strong { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.55; color: #000; }
+
+/* solutions: small bold numeral, bold run-in title, image, quiet caption */
+.cb .step { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: .5rem; row-gap: .4rem; padding: 0; margin-top: 1.75rem; }
+.cb .step > .n { grid-column: 1; grid-row: 1; font-family: var(--font-sans); font-weight: 700; font-size: 1rem; line-height: 1.65; color: #000 !important; }
+.cb .step > h3 { grid-column: 2; grid-row: 1; font-family: var(--font-sans); font-weight: 700; font-size: 1rem; line-height: 1.65; color: #000; margin: 0; }
+.cb .step > p { grid-column: 2; max-width: none; margin: 0; }
+.cb .step > figure { grid-column: 2; margin: .75rem 0 0; display: flex; flex-direction: column; gap: .5rem; }
+.cb figcaption { font-family: var(--font-sans); font-style: italic; font-size: .75rem; line-height: 1.4; color: #1e1e1e; }
+
+/* results: just the numbers */
+.cb .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; margin-top: 1.25rem; }
+.cb .metric { padding: 0; gap: .3rem; }
+.cb .metric::before { display: none; }
+.cb .metric .num { font-family: var(--font-heading); font-weight: 400; font-size: 2rem; line-height: 1.1; color: #000; }
+.cb .metric .desc { font-size: .875rem; line-height: 1.45; color: #1e1e1e; }
+
+/* impact closing line */
+.cb .t p.closing { font-family: var(--font-heading); font-weight: 400; font-style: italic; font-size: 1.25rem; line-height: 1.4; text-align: left; margin-top: 1.25rem; color: #000; }
+
+/* Also check out + back to home sit in the same quiet column */
+.cb ~ .also, .story.article.cb + .also { margin-top: 1rem; }
+
+/* wide screens: arrow sits near the left screen edge, level with the title */
+@media (min-width: 1400px) {
+  body:has(.case-body.cb) .cb #back.btn { position: absolute; left: calc(50% - 50vw + clamp(3rem, 5vw, 6rem) - 12px); top: calc(3.5rem + 1.75rem + .6875rem + var(--h1) * .55 - 28px - .75rem + .0px); margin: 0; }
+}
+/* narrower windows: single column */
+@media (max-width: 960px) {
+  .cb .a-spread { grid-template-columns: minmax(0, 1fr); row-gap: 3rem; padding-top: 2rem; }
+  .cb .a-side { position: static; }
+  .cb .a-title { flex-direction: row; align-items: flex-start; gap: .5rem; }
+  .cb #back.btn { margin-top: calc(var(--h1) * .55 - 28px) !important; flex: none; }
+  .cb .a-main > .lede { margin-bottom: 3rem; }
+}
+@media (max-width: 560px) { .cb .metrics { grid-template-columns: minmax(0, 1fr); } }
+.story.article.cb .t { display: block; gap: 0; }
+.story.article.cb .t > * { margin: 0 0 1rem; }
+.story.article.cb .t > h2.eyebrow { font-family: var(--font-sans); font-weight: 600; font-size: .6875rem; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase; color: #1e1e1e !important; margin: 0 0 .9rem; }
+.story.article.cb .t > :last-child { margin-bottom: 0; }
+.story.article.cb .a-body, .story.article.cb .blk { max-width: none; }
+@media (min-width: 1400px) {
+  body:has(.case-body.cb) .cb #back.btn { left: calc(clamp(3rem, 5vw, 6rem) - 12px - (100vw - min(100vw, 62rem)) / 2); top: calc(11px + 1rem + var(--h1) * .55 - 28px); }
+}
+@media (min-width: 1400px) {
+  body:has(.case-body.cb) .cb #back.btn { left: calc(clamp(3rem, 5vw, 6rem) - 12px - (100vw - 55.5rem) / 2); }
+}
+
+/* Also check out: same quiet label style, no rules or outlines */
+.also { border-top: 0; padding-top: 4rem; }
+.also > h2 { font-family: var(--font-sans); font-weight: 600; font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: #1e1e1e; line-height: 1.2; }
+.also-card { border: 0; }
+
+/* Narrower margin column, wider reading column */
+.story.article.cb { max-width: 64rem; --h1: clamp(1.625rem, 2.2vw, 2.125rem); --side: 11.5rem; --main: 44rem; --gap: 3.5rem; }
+.cb .a-spread { grid-template-columns: var(--side) minmax(0, var(--main)); column-gap: var(--gap); }
+.cb dl.a-details dd { font-size: .875rem; }
+.cb .a-label { letter-spacing: .12em; line-height: 1.35; }
+@media (min-width: 1400px) {
+  body:has(.case-body.cb) .cb #back.btn { left: calc(clamp(3rem, 5vw, 6rem) - 12px - (100vw - (var(--side) + var(--gap) + var(--main))) / 2); top: calc(var(--lab, 2.1rem) + var(--h1) * .55 - 28px); }
+}
+@media (max-width: 960px) { .cb .a-spread { grid-template-columns: minmax(0, 1fr); } }
+.story.article.cb { --lab: 46px; }
+.story.article.cb { --lab: 0px; }
+
+/* Phones: no back arrow beside the title (the Back to home button at the bottom remains) */
+@media (max-width: 760px) { .cb .a-title #back { display: none; } }
+@media (max-width: 760px) { body:has(.case-body.cb) .cb .a-title #back.btn { display: none !important; } }
+
+/* ===== Large monitors: the spread grows with the screen (same font sizes). Text keeps a comfortable line length; images and numbers use the extra width ===== */
+.story.article.cb { max-width: none; --side: clamp(11.5rem, 12.78vw, 24rem); --gap: clamp(3.5rem, 3.9vw, 9rem); --main: clamp(44rem, 48.9vw, 110rem); }
+.cb .a-main > .lede, .cb .t > p, .cb .scenarios, .cb .step > h3, .cb .step > p, .cb .step > figcaption { max-width: 44rem; }
+.cb .step > figure { max-width: none; }
+.cb .metrics { max-width: 44rem; }
