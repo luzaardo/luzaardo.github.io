@@ -690,7 +690,7 @@ html::-webkit-scrollbar-thumb { background: #fff; }
   .work-text .go { font-size: 24px; }
   .work-more { padding: 48px 45px; min-height: 240px; }
   .scroll-squiggle { display: block; position: absolute; top: 0; right: 0; width: 142px; height: 100%; pointer-events: none; }
-  .scroll-squiggle img { position: absolute; left: 7px; top: 0; height: 220px; width: auto; will-change: transform; }
+  .scroll-squiggle img { position: absolute; left: 7px; top: 0; height: 260px; width: auto; will-change: transform; }
 
   /* Footer: email lines up with the subtitle; legal in the middle; "Currently" ends at the tiles' right edge */
   .site-footer { grid-template-columns: 1fr auto 210px; gap: 0 110px; padding: 0 200px 0 151px; box-sizing: border-box; }
@@ -867,8 +867,8 @@ button.footer-email { background: none; border: 0; padding: 0; margin: 0; font-f
   .work-text { padding: 48px; }
   .work-more { padding: 48px; }
 
-  /* squiggle: centred in the gutter to the right of the tiles */
-  .scroll-squiggle img { left: 0; right: 0; margin-inline: auto; }
+  /* squiggle: placed near the left of the gutter to the right of the tiles */
+  .scroll-squiggle img { left: 12px; right: auto; margin-inline: 0; height: 140px; }
 
   /* footer sits on the same grid: email under the left column's centre line,
      legal and "Currently" on the same inner edges as the text blocks */
@@ -928,3 +928,115 @@ button.footer-email { background: none; border: 0; padding: 0; margin: 0; font-f
 .work-item.reverse .work-text { transition: background-color .25s ease; }
 .work-item.reverse:hover .work-text, .work-item.reverse:focus-within .work-text { background: #e89145; }
 @media (prefers-reduced-motion: reduce) { .work-item.reverse .work-text { transition: none; } }
+
+/* Mission statement and "Learn more" act as one link: hovering or focusing either turns both fuchsia together */
+.intro:has(.learn-more:hover, .learn-more:focus-visible) .subtitle-link { color: #df4f9a; }
+.intro:has(.subtitle-link:hover, .learn-more:hover, .learn-more:focus-visible) .learn-more { color: #df4f9a; text-decoration-thickness: 2px; }
+
+/* The two projects always fill the first screen, so the placeholder block starts below the fold.
+   Desktop stage: each project is at least half of the scrolling area. Stacked layouts: each is at least half the screen height. */
+@media (min-width: 861px) and (min-height: 560px) {
+  .work-item, .work-item.reverse { min-height: max(512px, 50%); }
+}
+@media (max-width: 860px), (max-height: 559px) {
+  .work-item, .work-item.reverse { min-height: 50vh; min-height: 50svh; }
+}
+
+/* Desktop stage: the two projects are exactly one screen, a clean 2 x 2 grid (picture, text / text, picture) */
+@media (min-width: 861px) and (min-height: 560px) {
+  .work-item, .work-item.reverse { flex: 0 0 50%; min-height: 0; height: 50%; box-sizing: border-box; }
+  .work-card, .work-card.project-card { min-height: 0; }
+}
+
+/* Smaller project descriptions on the home page */
+.work-text .result-sub { font-size: clamp(.9375rem, 1.2vw, 1.0625rem); line-height: 1.35; }
+@media (min-width: 861px) and (min-height: 560px) { .work-text .result-sub { font-size: 19px; line-height: 1.3; } }
+
+/* Small tape tags under each project description */
+.tape-tags { list-style: none; margin: .75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem .625rem; }
+.tape-tags li { display: block; }
+.tape-tags img { display: block; height: 26px; width: auto; }
+@media (max-width: 860px), (max-height: 559px) { .tape-tags img { height: 28px; } }
+.tape-tags img { height: 38px; }
+@media (max-width: 860px), (max-height: 559px) { .tape-tags img { height: 36px; } }
+
+/* Project text panels (and the placeholder block): solid white */
+.work-text, .work-more { background: #fff; }
+.work-more { margin-top: 4px; }
+
+/* Copyright and Privacy: smaller and quieter, so the email is the main thing in the footer */
+.footer-legal { font-size: clamp(.75rem, 1vw, .875rem); color: #d9d9d9; gap: 1.25rem; }
+.footer-legal a { color: #d9d9d9; }
+.footer-legal a:hover, .footer-legal a:focus-visible { color: #df4f9a; }
+@media (min-width: 861px) and (min-height: 560px) { .footer-legal { font-size: 15px; gap: 24px; } }
+
+/* Copyright and Privacy: centered under the project tiles */
+@media (min-width: 861px) and (min-height: 560px) { .footer-legal { justify-self: center; margin-left: 0; } }
+
+/* Back buttons are a clear arrow icon (the word "Back" is read aloud by screen readers) */
+.back-icon { display: block; width: 24px; height: 24px; flex: none; }
+#back.btn, .r-back.btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 .75rem; }
+
+/* Back arrow: a solid arrow with no outline or box (fill follows the text color) */
+.back-icon { width: 26px; height: 25px; }
+.r-back.btn { background: transparent; border: 0; color: #fff; padding: 0 .75rem; transition: color .2s ease; }
+.r-back.btn:hover, .r-back.btn:focus-visible { background: transparent; color: #df4f9a; }
+#contact-dialog .r-back, #cv-dialog .r-back { background: transparent; border: 0; color: #fff; }
+
+/* Resume and Contact pop-ups: the back arrow sits in the same top-left spot as on the project pages, bigger */
+dialog .r-back.btn { position: fixed; top: 0; left: 1.25rem; z-index: 5; width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+dialog .r-back .back-icon { width: 32px; height: 30px; }
+#cv-dialog .r-back, #contact-dialog .r-back { top: 0; left: 1.25rem; }
+
+/* Resume and Contact: the back arrow sits right above the content (left edge), where people look, instead of the far corner */
+.dlg-body { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; margin: 0 auto; }
+#cv-dialog .r-back.btn, #contact-dialog .r-back.btn { position: static; top: auto; left: auto; width: 56px; height: 56px; margin-left: -.5rem; }
+#cv-dialog .dlg-body { width: min(86vw, 26rem); }
+#cv-dialog .cv-card { margin: 0; align-self: stretch; }
+#cv-dialog .r-back.btn, #contact-dialog .r-back.btn { margin-left: -12px; }
+#contact-dialog .r-back.btn { margin-left: -22px; }
+
+/* Resume and Contact: arrow + content form one block, centered on the screen, with a little air between them */
+.dlg-body { gap: 1.5rem; width: max-content; max-width: 100%; margin: 0 auto; }
+#contact-dialog .contact-buttons { align-self: stretch; padding: 0; }
+@media (max-width: 760px) { #contact-dialog .dlg-body { width: min(84vw, 340px); } }
+
+/* Pop-up back arrow: more air above the content + a nudge-left animation on hover so it reads as clickable */
+.dlg-body { gap: 3.5rem; }
+#cv-dialog .r-back .back-icon, #contact-dialog .r-back .back-icon { transition: transform .25s ease; }
+#cv-dialog .r-back.btn:hover .back-icon, #cv-dialog .r-back.btn:focus-visible .back-icon,
+#contact-dialog .r-back.btn:hover .back-icon, #contact-dialog .r-back.btn:focus-visible .back-icon { transform: translateX(-8px); }
+#cv-dialog .r-back.btn:active .back-icon, #contact-dialog .r-back.btn:active .back-icon { transform: translateX(-12px); }
+@media (prefers-reduced-motion: reduce) { #cv-dialog .r-back .back-icon, #contact-dialog .r-back .back-icon { transition: none; } }
+
+/* Resume pop-up shows the real resume; hover adds a pink "View resume" cover */
+#cv-dialog .cv-card { padding: 0; width: min(86vw, 30rem, calc(72vh * 8.5 / 11)); background: #fff; }
+.cv-img { display: block; width: 100%; height: auto; }
+#cv-dialog .cv-card:hover, #cv-dialog .cv-card:focus-visible { background: #fff; }
+#cv-dialog .cv-msg { background: #df4f9a; color: #000; }
+@media (hover: none) { #cv-dialog .cv-msg { opacity: 1; background: #df4f9a; inset: auto 0 0 0; padding: .6rem 1rem; font-size: 1.25rem; } }
+#cv-dialog .cv-msg { inset: auto 0 0 0; padding: .7rem 1rem; font-size: 1.375rem; }
+
+/* Playground and Privacy: same arrow icon, fixed top-left, nudges left on hover */
+body:has(.page-top #back) .page-top, body:has(.page-top a[aria-label="Back"]) .page-top { height: 0; padding: 0; }
+.page-top a.btn[aria-label="Back"] { position: fixed; top: 0; left: 1.25rem; z-index: 50; width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 0; border-radius: 0; color: #fff; transition: color .2s ease; }
+.page-top a.btn[aria-label="Back"] .back-icon { width: 32px; height: 30px; transition: transform .25s ease; }
+.page-top a.btn[aria-label="Back"]:hover, .page-top a.btn[aria-label="Back"]:focus-visible { background: transparent; color: #df4f9a; }
+.page-top a.btn[aria-label="Back"]:hover .back-icon, .page-top a.btn[aria-label="Back"]:focus-visible .back-icon { transform: translateX(-8px); }
+@media (prefers-reduced-motion: reduce) { .page-top a.btn[aria-label="Back"] .back-icon { transition: none; } }
+.page-top a.btn[aria-label="Back"] { background: #000; }
+.page-top a.btn[aria-label="Back"]:hover, .page-top a.btn[aria-label="Back"]:focus-visible { background: #000; }
+
+/* Home project drawings: a bit smaller, still centered in the black square */
+.work-item:nth-of-type(1) .work-card img, .work-item:nth-of-type(2) .work-card img { top: 20%; height: 60%; }
+
+/* Resume and Contact pop-ups on wide screens: the arrow sits near the left screen edge (with edge spacing), like on the project pages */
+@media (min-width: 1400px) {
+  #cv-dialog .r-back.btn, #contact-dialog .r-back.btn { position: fixed; top: 2.5rem; left: calc(clamp(3rem, 5vw, 6rem) - 12px); margin: 0; }
+  #cv-dialog .dlg-body, #contact-dialog .dlg-body { gap: 0; }
+}
+#cv-dialog .dlg-body { width: min(86vw, 30rem, calc(72vh * 8.5 / 11)); }
+#cv-dialog .cv-card { width: 100%; }
+
+/* Keyboard focus: always a clear ring */
+.work:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
