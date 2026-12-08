@@ -1040,3 +1040,10 @@ body:has(.page-top #back) .page-top, body:has(.page-top a[aria-label="Back"]) .p
 
 /* Keyboard focus: always a clear ring */
 .work:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+
+/* Home tape tags: small, like the prototype */
+.tape-tags { margin-top: .5rem; gap: .375rem .5rem; }
+.tape-tags img { height: 22px; }
+@media (max-width: 860px), (max-height: 559px) { .tape-tags img { height: 24px; } }
+.tape-tags img { height: 29px; }
+@media (max-width: 860px), (max-height: 559px) { .tape-tags img { height: 26px; } }
