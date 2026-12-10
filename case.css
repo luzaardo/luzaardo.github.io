@@ -489,7 +489,7 @@ body:has(.reel.web) .home-link a:hover, body:has(.reel.web) .home-link a:focus-v
 .also-card .go { margin-top: .25rem; }
 
 /* Also check out: a bit wider, a touch taller */
-.also { max-width: 36rem; }
+.also { max-width: 37rem; }
 .also-card { grid-template-columns: 9rem minmax(0, 1fr); }
 .also-art { min-height: 8rem; }
 .also-text { padding: .85rem 1.1rem; gap: .4rem; }
@@ -623,3 +623,155 @@ body:has(.reel.web) .cb #back.btn:hover, body:has(.reel.web) .cb #back.btn:focus
 .cb .a-main > .lede, .cb .t > p, .cb .scenarios, .cb .step > h3, .cb .step > p, .cb .step > figcaption { max-width: 44rem; }
 .cb .step > figure { max-width: none; }
 .cb .metrics { max-width: 44rem; }
+
+/* Prototype link under Overview: quiet underlined text link with an arrow */
+.cb .t p.proto { margin-top: 1.5rem; }
+.cb .proto a { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-heading); font-weight: 700; font-size: 1.0625rem; color: #000; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; transition: color .2s ease; }
+.cb .proto a .go-arrow { width: 1em; height: 1em; transition: transform .2s ease; }
+.cb .proto a:hover, .cb .proto a:focus-visible { color: #9256c0; }
+.cb .proto a:hover .go-arrow, .cb .proto a:focus-visible .go-arrow { transform: translateX(.35em); }
+.cb .proto a:focus-visible { outline: 3px solid #000; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .cb .proto a, .cb .proto a .go-arrow { transition: none; } }
+
+/* Titles inside project pages use the header font (Playfair) */
+.story.article.cb .t > h2.eyebrow, .cb .scenarios b, .also > h2 { font-family: var(--font-heading); font-weight: 700; font-size: .875rem; letter-spacing: .1em; }
+.cb .step > h3 { font-family: var(--font-heading); font-weight: 700; font-size: 1.0625rem; line-height: 1.55; }
+.cb .step > .n { font-family: var(--font-heading); }
+.cb .t > h2.eyebrow, .cb .scenarios b, .cb .step > .n, .cb .step > h3, .also > h2 { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+.cb dl.a-details dt { font-family: var(--font-heading); font-weight: 700; font-size: .8125rem; letter-spacing: .1em; font-variant-numeric: lining-nums; }
+
+/* Playfair titles: sentence case, a little larger */
+.story.article.cb .t > h2.eyebrow, .also > h2 { text-transform: none; letter-spacing: 0; font-size: 1.25rem; line-height: 1.25; margin-bottom: .75rem; }
+.cb .scenarios b { text-transform: none; letter-spacing: 0; font-size: 1.0625rem; line-height: 1.4; }
+.cb dl.a-details dt { text-transform: none; letter-spacing: 0; font-size: 1.0625rem; line-height: 1.3; }
+.cb .step > h3 { font-size: 1.125rem; }
+
+/* Playfair titles: bigger and heavier (the font tops out at bold, so use its sturdier small-size cut plus a hairline of extra stroke) */
+.story.article.cb .t > h2.eyebrow, .also > h2, .cb .scenarios b, .cb dl.a-details dt, .cb .step > h3, .cb .step > .n { font-weight: 700; font-optical-sizing: none; font-variation-settings: "opsz" 12, "wght" 700; -webkit-text-stroke: .35px currentColor; }
+.story.article.cb .t > h2.eyebrow, .also > h2 { font-size: 1.625rem; line-height: 1.2; }
+.cb .scenarios b { font-size: 1.25rem; }
+.cb dl.a-details dt { font-size: 1.25rem; }
+.cb .step > h3 { font-size: 1.375rem; line-height: 1.4; }
+.cb .step > .n { font-size: 1.375rem; line-height: 1.4; }
+.cb .step { grid-template-columns: 2rem minmax(0, 1fr); }
+
+/* Titles match the project title: regular weight, no extra stroke */
+.story.article.cb .t > h2.eyebrow, .also > h2, .cb .scenarios b, .cb dl.a-details dt, .cb .step > h3, .cb .step > .n, .cb .proto a { font-weight: 400; font-optical-sizing: auto; font-variation-settings: normal; -webkit-text-stroke: 0; }
+
+/* Reading comfort: about 65-70 characters per line, no stranded last words, a little more line spacing */
+.cb .t > p, .cb .scenarios, .cb .step > p, .cb .step > h3 { max-width: 37rem; }
+.cb .t p { line-height: 1.7; text-wrap: pretty; overflow-wrap: break-word; }
+.cb .scenarios { margin-top: 1.75rem; }
+.cb .scenarios strong { line-height: 1.6; text-wrap: pretty; }
+.cb .step > h3 { text-wrap: balance; }
+.cb .metrics { max-width: 37rem; }
+.story.article.cb .t > p, .story.article.cb .t > .scenarios, .story.article.cb .step > p, .story.article.cb .step > h3 { max-width: 37rem; }
+.story.article.cb .t > p, .story.article.cb .t > .scenarios, .story.article.cb .step > p, .story.article.cb .step > h3 { max-width: 37rem; }
+
+/* "My responsibilities": a small gray panel under Overview */
+.cb .resp { background: #d9d9d9; border-radius: 0; padding: 1.5rem 1.75rem; width: min(100%, 22rem); margin: -1rem 0 3.5rem; }
+.cb .resp h3 { font-family: var(--font-heading); font-weight: 400; font-size: 1.25rem; line-height: 1.25; color: #000; margin: 0 0 .75rem; }
+.cb .resp ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .4rem; }
+.cb .resp li { font-family: var(--font-sans); font-size: .9375rem; line-height: 1.5; color: #000; }
+
+/* ===== How might we: a marker-highlighted question in the reading column, and the same question pinned in the left column ===== */
+.cb .hmw { margin: -1rem 0 3.5rem; max-width: 37rem; }
+.cb .hmw h3 { font-family: var(--font-heading); font-weight: 400; font-size: 1.25rem; line-height: 1.25; color: #000; margin: 0 0 .9rem; }
+.cb .hmw-q { margin: 0; font-family: var(--font-heading); font-style: italic; font-weight: 400; font-size: clamp(1.5rem, 1.2vw + 1.1rem, 1.875rem); line-height: 1.75; color: #fff; text-wrap: pretty; }
+.cb .hmw-q span { background: #9256c0; padding: .12em .4em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@media (max-height: 760px) and (min-width: 961px) { .cb .a-side { position: static; } }
+.cb .hmw-q { line-height: 1.6; }
+
+.cb .hmw-q { font-size: 1rem; line-height: 1.9; }
+.cb .hmw-q span { padding: .18em .5em; }
+.cb .hmw-q { font-size: clamp(1.25rem, .5vw + 1.05rem, 1.5rem); line-height: 1.75; }
+.cb .hmw-q span { padding: .12em .45em; }
+.cb .resp { width: min(100%, 33rem); }
+.cb .resp ul { gap: .7rem; }
+.cb .resp li { position: relative; padding-left: 1.25rem; }
+.cb .resp li::before { content: "–"; position: absolute; left: 0; top: 0; color: #000; }
+/* Prototype button: solid black block with a hard purple offset, pressed on hover */
+.cb .t p.proto { margin: 1.75rem 0 0; }
+.cb .proto a { padding: .95rem 1.5rem; gap: .75rem; background: #000; color: #fff; text-decoration: none; border-radius: 0; box-shadow: 5px 5px 0 #9256c0; transition: transform .18s ease, box-shadow .18s ease; }
+.cb .proto a:hover, .cb .proto a:focus-visible { color: #fff; transform: translate(3px, 3px); box-shadow: 2px 2px 0 #9256c0; }
+.cb .proto a:hover .go-arrow, .cb .proto a:focus-visible .go-arrow { transform: translateX(.3em); }
+.cb .proto a:focus-visible { outline: 3px solid #000; outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .cb .proto a { transition: none; } }
+/* Prototype button, white version: white block, black outline, purple offset */
+.cb .proto a { background: #fff; color: #000; border: 2px solid #000; padding: calc(.95rem - 2px) calc(1.5rem - 2px); }
+.cb .proto a:hover, .cb .proto a:focus-visible { color: #000; background: #fff; }
+/* Prototype button: hairline outline */
+.cb .proto a { border-width: 1px; padding: calc(.95rem - 1px) calc(1.5rem - 1px); box-shadow: 4px 4px 0 #9256c0; }
+.cb .proto a:hover, .cb .proto a:focus-visible { box-shadow: 1.5px 1.5px 0 #9256c0; transform: translate(2.5px, 2.5px); }
+/* Prototype button: no shadow, fills black on hover */
+.cb .proto a { box-shadow: none; transform: none; transition: background-color .2s ease, color .2s ease; }
+.cb .proto a:hover, .cb .proto a:focus-visible { background: #000; color: #fff; box-shadow: none; transform: none; }
+.cb .proto a:focus-visible { outline: 3px solid #9256c0; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .cb .proto a { transition: none; } }
+/* Back to home: fills black on hover (Postpartum); Bocabox keeps its orange */
+.home-link a:hover, .home-link a:focus-visible { background: #000; color: #fff; border-color: #000; }
+body:has(.reel.web) .home-link a:hover, body:has(.reel.web) .home-link a:focus-visible { background: #e89145; color: #000; border-color: #e89145; }
+/* Project still in progress: title plus a single status line */
+.cb .a-main .status { margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(1.5rem, 1.2vw + 1.1rem, 2rem); line-height: 1.2; color: #000; }
+/* Solutions: one image for the whole section, then text-only blocks */
+.cb .t > figure.sol-fig { margin: .25rem 0 1rem; display: flex; flex-direction: column; gap: .5rem; max-width: none; }
+.cb .t p.closing { max-width: 37rem; }
+/* Research: lead line and a compact row of three small figures */
+.cb .t p.lead { font-family: var(--font-heading); font-weight: 400; font-style: italic; font-size: 1.25rem; line-height: 1.4; color: #000; margin: 0 0 1.25rem; }
+.cb .t > .fig-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.75rem 0 0; max-width: 37rem; align-items: start; }
+.cb .fig-row figure { margin: 0; display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.cb .fig-row .img-slot:not(:has(img))::after { font-size: .6875rem; }
+.cb .fig-row .img-slot.is-blurred img { filter: blur(7px); transform: scale(1.06); }
+.cb .fig-row .img-slot.is-blurred { overflow: hidden; }
+@media (max-width: 480px) { .cb .t > .fig-row { grid-template-columns: 1fr; gap: 1.25rem; } }
+.cb .t > .fig-row.fig-med { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.75rem; }
+.cb .t > .fig-row.fig-med + .fig-row { margin-top: 1.25rem; }
+@media (max-width: 480px) { .cb .t > .fig-row.fig-med { grid-template-columns: 1fr; } }
+/* Research: journey map and feasibility map shown large, one per row, full column width */
+.cb .t > .fig-row.fig-med { grid-template-columns: 1fr; max-width: none; gap: 1.5rem; }
+.cb .t > .fig-row.fig-med + .fig-row { margin-top: 1.75rem; }
+/* Research figures: maps sized to the text width, small row a little larger */
+.cb .t > .fig-row.fig-med { max-width: 37rem; }
+.cb .t > .fig-row:not(.fig-med) { gap: .75rem; }
+.cb .t > .fig-row.fig-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.75rem; }
+@media (max-width: 480px) { .cb .t > .fig-row.fig-two { grid-template-columns: 1fr; } }
+/* Design: sketches and wireframes use the full column width, a little taller */
+.cb .t > .fig-row.fig-two { max-width: none; gap: 1.25rem; }
+.cb .fig-two .img-slot { aspect-ratio: 1 / 1; }
+/* Testing: one small figure */
+.cb .t > .fig-row.fig-one { grid-template-columns: minmax(0, 1fr); max-width: 15rem; margin-top: 1.75rem; }
+/* Research small row: four images across the full column */
+.cb .t > .fig-row:has(> figure:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; gap: .75rem; }
+@media (max-width: 640px) { .cb .t > .fig-row:has(> figure:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
+@media (max-width: 480px) { .cb .t > .fig-row:has(> figure:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Testing: two small figures side by side */
+.cb .t > .fig-row.fig-one { grid-template-columns: repeat(2, minmax(0, 15rem)); gap: 1rem; max-width: none; }
+@media (max-width: 480px) { .cb .t > .fig-row.fig-one { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Testing: the two figures use the full column width */
+.cb .t > .fig-row.fig-one { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; max-width: none; }
+@media (max-width: 480px) { .cb .t > .fig-row.fig-one { grid-template-columns: 1fr; } }
+/* Solutions: same gap under the image as between sections */
+.cb .t > figure.sol-fig { margin-bottom: 3.5rem; }
+.story.article.cb .t > figure.sol-fig { margin-bottom: 3.5rem; }
+/* Final thoughts: small subheadings and takeaway headings */
+.story.article.cb .t > h3.sub { font-family: var(--font-heading); font-weight: 400; font-optical-sizing: auto; font-variation-settings: normal; font-size: 1.375rem; line-height: 1.3; color: #000; margin: 2.25rem 0 .75rem; max-width: 37rem; }
+.story.article.cb .t > h3.sub:first-of-type { margin-top: 0; }
+.story.article.cb .t > h4.take { font-family: var(--font-heading); font-weight: 400; font-optical-sizing: auto; font-variation-settings: normal; font-size: 1.125rem; line-height: 1.4; color: #000; margin: 1.5rem 0 .4rem; max-width: 37rem; }
+.story.article.cb .t > h3.sub + h4.take { margin-top: 0; }
+/* Bulleted list inside a section */
+.story.article.cb .t > ul.bullets { list-style: none; margin: 0 0 1rem; padding: 0; max-width: 37rem; display: flex; flex-direction: column; gap: .75rem; }
+.story.article.cb .t > ul.bullets li { position: relative; padding-left: 1.25rem; font-family: var(--font-sans); font-size: 1rem; line-height: 1.7; color: #000; text-wrap: pretty; }
+.story.article.cb .t > ul.bullets li::before { content: ""; position: absolute; left: .125rem; top: .8em; width: .3125rem; height: .3125rem; background: #000; border-radius: 50%; }
+/* Takeaways in two columns */
+.story.article.cb .t > .takeaways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; row-gap: 1.75rem; margin-top: 0; }
+.story.article.cb .takeaways .take-col { min-width: 0; }
+.story.article.cb .takeaways h4.take { margin: 0 0 .5rem; max-width: none; }
+.story.article.cb .takeaways p { margin: 0; max-width: none; }
+@media (max-width: 640px) { .story.article.cb .t > .takeaways { grid-template-columns: 1fr; } }
+.story.article.cb .takeaways h4.take { font-family: var(--font-heading); font-weight: 400; font-optical-sizing: auto; font-variation-settings: normal; font-size: 1.125rem; line-height: 1.4; color: #000; }
+/* My responsibilities: no enclosing box, regular bullet points */
+.cb .resp { background: none; padding: 0; width: auto; max-width: 37rem; margin: 0 0 3.5rem; }
+.cb .resp h3 { margin: 0 0 .75rem; }
+.cb .resp ul { gap: .75rem; }
+.cb .resp li { font-size: 1rem; line-height: 1.7; padding-left: 1.25rem; position: relative; }
+.cb .resp li::before { content: ""; position: absolute; left: .125rem; top: .8em; width: .3125rem; height: .3125rem; background: #000; border-radius: 50%; }

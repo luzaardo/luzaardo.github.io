@@ -6,7 +6,7 @@
   <title>Playground | Valentina Luzardo</title>
   <meta name="description" content="Outside work and creative projects by Valentina Luzardo.">
   <link rel="preload" href="fonts/playfair-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261208b">
+  <link rel="stylesheet" href="styles.css?v=20261209a">
   <style>
     /* Gallery: pictures keep their own shape (nothing is cropped) and are scattered across the full screen width.
        A few drift past the screen edges on purpose. Positions are percentages, so phone and desktop each get their own arrangement. */
@@ -58,6 +58,12 @@
     .home-link { display: flex; justify-content: center; padding-bottom: 2.5rem; margin: 0; }
     .home-link a { font-family: var(--font-sans); font-size: .8125rem; line-height: 1; color: var(--dim); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; padding: .9rem .75rem; min-height: 44px; display: inline-flex; align-items: center; transition: color var(--fade); }
     .home-link a:hover { color: var(--text); }
+      /* Back to home: no outline, text turns fuchsia on hover */
+    .home-link { padding-bottom: 3rem; }
+    .home-link a { font-family: var(--font-heading); font-weight: 400; font-size: 1rem; line-height: 1; color: #fff; text-decoration: none; padding: .6rem 1.1rem; min-height: 44px; display: inline-flex; align-items: center; border: 0; border-radius: 0; background: transparent; transition: color .2s ease; }
+    .home-link a:hover, .home-link a:focus-visible { color: #df4f9a; background: transparent; }
+    .home-link a:focus-visible { outline: 2px solid #df4f9a; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .home-link a { transition: none; } }
   </style>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -66,48 +72,171 @@
 <body>
   <a class="skip" href="#main">Skip to main content</a>
 
-  <header class="page-top">
-    <a class="btn" id="back" href="index.html" aria-label="Back"><svg class="back-icon" viewBox="172 274 392 370" width="26" height="25" fill="currentColor" aria-hidden="true" focusable="false"><g transform="translate(736 0) scale(-1 1)"><path d="M172 428H399V490H172Z"/><path d="M368.0 274.0 L368.2 282.1 L368.7 290.2 L369.5 298.2 L370.7 306.2 L372.2 314.2 L374.0 322.0 L376.1 329.8 L378.6 337.5 L381.4 345.1 L384.5 352.6 L387.9 360.0 L391.6 367.2 L395.5 374.2 L399.8 381.1 L404.4 387.7 L409.2 394.2 L414.3 400.5 L419.6 406.6 L425.2 412.4 L431.1 418.0 L437.1 423.4 L443.4 428.5 L449.9 433.3 L456.5 437.9 L463.4 442.2 L470.4 446.2 L477.6 449.9 L484.9 453.3 L492.4 456.5 L500.0 459.3 L500.0 459.7 L492.4 462.5 L484.9 465.7 L477.6 469.1 L470.4 472.8 L463.4 476.8 L456.5 481.1 L449.9 485.7 L443.4 490.5 L437.1 495.6 L431.1 501.0 L425.2 506.6 L419.6 512.4 L414.3 518.5 L409.2 524.8 L404.4 531.3 L399.8 537.9 L395.5 544.8 L391.6 551.8 L387.9 559.0 L384.5 566.4 L381.4 573.9 L378.6 581.5 L376.1 589.2 L374.0 597.0 L372.2 604.8 L370.7 612.8 L369.5 620.8 L368.7 628.8 L368.2 636.9 L368.0 645.0 L430.0 645.0 L430.2 638.0 L430.7 631.0 L431.6 624.0 L432.9 617.1 L434.6 610.3 L436.6 603.6 L438.9 597.0 L441.6 590.5 L444.6 584.2 L448.0 578.0 L451.6 572.0 L455.6 566.2 L459.9 560.7 L464.4 555.3 L469.2 550.2 L474.3 545.4 L479.7 540.9 L485.2 536.6 L491.0 532.6 L497.0 529.0 L503.2 525.6 L509.5 522.6 L516.0 519.9 L522.6 517.6 L529.3 515.6 L536.1 513.9 L543.0 512.6 L550.0 511.7 L557.0 511.2 L564.0 511.0 L564.0 408.0 L557.0 407.8 L550.0 407.3 L543.0 406.4 L536.1 405.1 L529.3 403.4 L522.6 401.4 L516.0 399.1 L509.5 396.4 L503.2 393.4 L497.0 390.0 L491.0 386.4 L485.2 382.4 L479.7 378.1 L474.3 373.6 L469.2 368.8 L464.4 363.7 L459.9 358.3 L455.6 352.8 L451.6 347.0 L448.0 341.0 L444.6 334.8 L441.6 328.5 L438.9 322.0 L436.6 315.4 L434.6 308.7 L432.9 301.9 L431.6 295.0 L430.7 288.0 L430.2 281.0 L430.0 274.0Z"/></g></svg></a>
-  </header>
 
   <main id="main">
     <h1 class="sr-only">Playground</h1>
 
-    <div class="gallery" role="img" aria-label="Gallery of Valentina Luzardo's artwork. It shows seventeen pictures in a collage of tall, wide and small frames. The pictures are visual only and there is nothing to click.">
-      <div class="g-tile g-waterfall" style="aspect-ratio:1701 / 2576"><img src="images/play-waterfall-1440.webp" srcset="images/play-waterfall-480.webp 480w, images/play-waterfall-960.webp 960w, images/play-waterfall-1440.webp 1440w" sizes="(max-width: 760px) 56vw, 34vw" width="1701" height="2576" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-old-friends-2025" style="aspect-ratio:1650 / 2050"><img src="images/play-old-friends-2025-1440.webp" srcset="images/play-old-friends-2025-480.webp 480w, images/play-old-friends-2025-960.webp 960w, images/play-old-friends-2025-1440.webp 1440w" sizes="(max-width: 760px) 53vw, 31vw" width="1650" height="2050" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-dance-class" style="aspect-ratio:2576 / 1717"><img src="images/play-dance-class-1440.webp" srcset="images/play-dance-class-480.webp 480w, images/play-dance-class-960.webp 960w, images/play-dance-class-1440.webp 1440w" sizes="(max-width: 760px) 56vw, 34vw" width="2576" height="1717" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-gloves" style="aspect-ratio:1968 / 2576"><img src="images/play-gloves-1440.webp" srcset="images/play-gloves-480.webp 480w, images/play-gloves-960.webp 960w, images/play-gloves-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 29vw" width="1968" height="2576" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-coast-cliff" style="aspect-ratio:2576 / 1700"><img src="images/play-coast-cliff-1440.webp" srcset="images/play-coast-cliff-480.webp 480w, images/play-coast-cliff-960.webp 960w, images/play-coast-cliff-1440.webp 1440w" sizes="(max-width: 760px) 56vw, 33vw" width="2576" height="1700" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-rudy-2026" style="aspect-ratio:1650 / 2050"><img src="images/play-rudy-2026-1440.webp" srcset="images/play-rudy-2026-480.webp 480w, images/play-rudy-2026-960.webp 960w, images/play-rudy-2026-1440.webp 1440w" sizes="(max-width: 760px) 53vw, 34vw" width="1650" height="2050" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-back-portrait" style="aspect-ratio:1934 / 2576"><img src="images/play-back-portrait-1440.webp" srcset="images/play-back-portrait-480.webp 480w, images/play-back-portrait-960.webp 960w, images/play-back-portrait-1440.webp 1440w" sizes="(max-width: 760px) 56vw, 31vw" width="1934" height="2576" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-church" style="aspect-ratio:2576 / 1719"><img src="images/play-church-1440.webp" srcset="images/play-church-480.webp 480w, images/play-church-960.webp 960w, images/play-church-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 34vw" width="2576" height="1719" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-upside-down-2026" style="aspect-ratio:2050 / 1650"><img src="images/play-upside-down-2026-1440.webp" srcset="images/play-upside-down-2026-480.webp 480w, images/play-upside-down-2026-960.webp 960w, images/play-upside-down-2026-1440.webp 1440w" sizes="(max-width: 760px) 56vw, 29vw" width="2050" height="1650" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-earring" style="aspect-ratio:1717 / 2576"><img src="images/play-earring-1440.webp" srcset="images/play-earring-480.webp 480w, images/play-earring-960.webp 960w, images/play-earring-1440.webp 1440w" sizes="(max-width: 760px) 53vw, 33vw" width="1717" height="2576" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-adobe" style="aspect-ratio:2576 / 1353"><img src="images/play-adobe-1440.webp" srcset="images/play-adobe-480.webp 480w, images/play-adobe-960.webp 960w, images/play-adobe-1440.webp 1440w" sizes="(max-width: 760px) 56vw, 34vw" width="2576" height="1353" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-no-title-2023" style="aspect-ratio:1650 / 2050"><img src="images/play-no-title-2023-1440.webp" srcset="images/play-no-title-2023-480.webp 480w, images/play-no-title-2023-960.webp 960w, images/play-no-title-2023-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1650" height="2050" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-necklaces" style="aspect-ratio:2120 / 2576"><img src="images/play-necklaces-1440.webp" srcset="images/play-necklaces-480.webp 480w, images/play-necklaces-960.webp 960w, images/play-necklaces-1440.webp 1440w" sizes="(max-width: 760px) 56vw, 34vw" width="2120" height="2576" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-train" style="aspect-ratio:2576 / 1719"><img src="images/play-train-1440.webp" srcset="images/play-train-480.webp 480w, images/play-train-960.webp 960w, images/play-train-1440.webp 1440w" sizes="(max-width: 760px) 53vw, 29vw" width="2576" height="1719" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-friends-group" style="aspect-ratio:2576 / 1932"><img src="images/play-friends-group-1440.webp" srcset="images/play-friends-group-480.webp 480w, images/play-friends-group-960.webp 960w, images/play-friends-group-1440.webp 1440w" sizes="(max-width: 760px) 56vw, 33vw" width="2576" height="1932" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-woven-collage" style="aspect-ratio:656 / 2576"><img src="images/play-woven-collage-656.webp" srcset="images/play-woven-collage-480.webp 480w, images/play-woven-collage-656.webp 656w" sizes="(max-width: 760px) 40vw, 20vw" width="656" height="2576" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-architecture-drawing" style="aspect-ratio:1860 / 2576"><img src="images/play-architecture-drawing-1440.webp" srcset="images/play-architecture-drawing-480.webp 480w, images/play-architecture-drawing-960.webp 960w, images/play-architecture-drawing-1440.webp 1440w" sizes="(max-width: 760px) 56vw, 31vw" width="1860" height="2576" alt="" loading="lazy" decoding="async"></div>
-      <div class="g-tile g-group" style="aspect-ratio:2576 / 1783"><img src="images/play-group-1440.webp" srcset="images/play-group-480.webp 480w, images/play-group-960.webp 960w, images/play-group-1440.webp 1440w" sizes="(max-width: 760px) 53vw, 34vw" width="2576" height="1783" alt="" loading="lazy" decoding="async"></div>
-    </div>
+    <section class="swipe" aria-roledescription="carousel" aria-label="Gallery">
+      <div class="swipe-track" id="swipe-track" tabindex="0" aria-label="Gallery pictures. Swipe or use the left and right arrow keys to move between them.">
+        <figure class="slide" data-colors="#d1171b,#2f9bee,#e8452a,#4caf1a" style="--r:3 / 4" aria-roledescription="slide" aria-label="1 of 14"><img src="images/play-food-12-1440.webp" srcset="images/play-food-12-480.webp 480w, images/play-food-12-960.webp 960w, images/play-food-12-1440.webp 1440w" sizes="(max-width: 760px) 70vw, 30vw" width="1440" height="1920" alt="A blue tray with four compartments of red stew topped with dill" decoding="async" draggable="false"></figure>
+        <figure class="slide" data-colors="#e8761a,#f5b800,#3fa535,#c8501a" style="--r:3 / 4" aria-roledescription="slide" aria-label="2 of 14"><img src="images/play-food-02-1440.webp" srcset="images/play-food-02-480.webp 480w, images/play-food-02-960.webp 960w, images/play-food-02-1440.webp 1440w" sizes="(max-width: 760px) 70vw, 30vw" width="1440" height="1920" alt="Noodle stir fry with chicken, broccoli, carrots and baby corn in a large pan" decoding="async" draggable="false"></figure>
+        <figure class="slide" data-colors="#e8302a,#ff8c00,#7ac70c,#3b4cca" style="--r:3 / 4" aria-roledescription="slide" aria-label="3 of 14"><img src="images/play-food-03-1440.webp" srcset="images/play-food-03-480.webp 480w, images/play-food-03-960.webp 960w, images/play-food-03-1440.webp 1440w" sizes="(max-width: 760px) 70vw, 30vw" width="1440" height="1920" alt="A platter of watermelon, orange slices, strawberries and blueberries on skewers" decoding="async" draggable="false"></figure>
+        <figure class="slide" data-colors="#8a3ffc,#d6247f,#3a0ca3,#e5383b" style="--r:3 / 4" aria-roledescription="slide" aria-label="4 of 14"><img src="images/play-food-04-1440.webp" srcset="images/play-food-04-480.webp 480w, images/play-food-04-960.webp 960w, images/play-food-04-1440.webp 1440w" sizes="(max-width: 760px) 70vw, 30vw" width="1440" height="1920" alt="A purple layered cake topped with blackberries and white decorations" decoding="async" loading="lazy" draggable="false"></figure>
+        <figure class="slide" data-colors="#7ed321,#1fa24a,#e8362a,#b6e21f" style="--r:3 / 4" aria-roledescription="slide" aria-label="5 of 14"><img src="images/play-food-05-1440.webp" srcset="images/play-food-05-480.webp 480w, images/play-food-05-960.webp 960w, images/play-food-05-1440.webp 1440w" sizes="(max-width: 760px) 70vw, 30vw" width="1440" height="1920" alt="A bowl of green soup with a swirl of cream and fish in the middle" decoding="async" loading="lazy" draggable="false"></figure>
+        <figure class="slide" data-colors="#e8791a,#f5b800,#9acd1a,#c4451a" style="--r:3 / 4" aria-roledescription="slide" aria-label="6 of 14"><img src="images/play-food-06-1440.webp" srcset="images/play-food-06-480.webp 480w, images/play-food-06-960.webp 960w, images/play-food-06-1440.webp 1440w" sizes="(max-width: 760px) 70vw, 30vw" width="1440" height="1920" alt="Two white bowls of glazed chicken and a herb topped dish with a dark drizzle" decoding="async" loading="lazy" draggable="false"></figure>
+        <figure class="slide" data-colors="#f59a0c,#e8541a,#f7c600,#7cc010" style="--r:3 / 4" aria-roledescription="slide" aria-label="7 of 14"><img src="images/play-food-07-1440.webp" srcset="images/play-food-07-480.webp 480w, images/play-food-07-960.webp 960w, images/play-food-07-1440.webp 1440w" sizes="(max-width: 760px) 70vw, 30vw" width="1440" height="1920" alt="A round dish with colorful toppings arranged in rings from orange to yellow" decoding="async" loading="lazy" draggable="false"></figure>
+        <figure class="slide" data-colors="#e11d2e,#ff6b4a,#8ac926,#c2185b" style="--r:3 / 4" aria-roledescription="slide" aria-label="8 of 14"><img src="images/play-food-01-1440.webp" srcset="images/play-food-01-480.webp 480w, images/play-food-01-960.webp 960w, images/play-food-01-1440.webp 1440w" sizes="(max-width: 760px) 70vw, 30vw" width="1440" height="1920" alt="A round cake covered in strawberries, raspberries and blueberries with candles" decoding="async" loading="lazy" draggable="false"></figure>
+        <figure class="slide" data-colors="#e5251f,#f5a623,#ffd04a,#ff5f7e" style="--r:3 / 4" aria-roledescription="slide" aria-label="9 of 14"><img src="images/play-food-14-1440.webp" srcset="images/play-food-14-480.webp 480w, images/play-food-14-960.webp 960w, images/play-food-14-1440.webp 1440w" sizes="(max-width: 760px) 70vw, 30vw" width="1440" height="1920" alt="A glass plate piled with puff pastries topped with sliced strawberries and powdered sugar" decoding="async" loading="lazy" draggable="false"></figure>
+        <figure class="slide" data-colors="#e03a1e,#f2c200,#4cae1b,#d11b6b" style="--r:3 / 4" aria-roledescription="slide" aria-label="10 of 14"><img src="images/play-food-08-1440.webp" srcset="images/play-food-08-480.webp 480w, images/play-food-08-960.webp 960w, images/play-food-08-1440.webp 1440w" sizes="(max-width: 760px) 70vw, 30vw" width="1440" height="1920" alt="A patterned plate with baked cheese topped with herbs, beside a wooden spoon" decoding="async" loading="lazy" draggable="false"></figure>
+        <figure class="slide" data-colors="#e0301e,#f5a623,#f26b1d,#6ab11b" style="--r:3 / 4" aria-roledescription="slide" aria-label="11 of 14"><img src="images/play-food-09-1440.webp" srcset="images/play-food-09-480.webp 480w, images/play-food-09-960.webp 960w, images/play-food-09-1440.webp 1440w" sizes="(max-width: 760px) 70vw, 30vw" width="1440" height="1920" alt="A long layered sandwich cake decorated with red pepper strips and olives" decoding="async" loading="lazy" draggable="false"></figure>
+        <figure class="slide" data-colors="#f5a623,#e8541a,#d9201a,#ffcc1a" style="--r:3 / 4" aria-roledescription="slide" aria-label="12 of 14"><img src="images/play-food-10-1440.webp" srcset="images/play-food-10-480.webp 480w, images/play-food-10-960.webp 960w, images/play-food-10-1440.webp 1440w" sizes="(max-width: 760px) 70vw, 30vw" width="1440" height="1920" alt="A pan of seafood paella with prawns, mussels and red pepper strips" decoding="async" loading="lazy" draggable="false"></figure>
+        <figure class="slide" data-colors="#d9141f,#f0452a,#9ee01a,#ff7a59" style="--r:3 / 4" aria-roledescription="slide" aria-label="13 of 14"><img src="images/play-food-11-1440.webp" srcset="images/play-food-11-480.webp 480w, images/play-food-11-960.webp 960w, images/play-food-11-1440.webp 1440w" sizes="(max-width: 760px) 70vw, 30vw" width="1440" height="1920" alt="A pot of bright red soup with cabbage and chopped celery on top" decoding="async" loading="lazy" draggable="false"></figure>
+        <figure class="slide" data-colors="#e0452a,#b5173f,#8fb51e,#f0a830" style="--r:3 / 4" aria-roledescription="slide" aria-label="14 of 14"><img src="images/play-food-13-1440.webp" srcset="images/play-food-13-480.webp 480w, images/play-food-13-960.webp 960w, images/play-food-13-1440.webp 1440w" sizes="(max-width: 760px) 70vw, 30vw" width="1440" height="1920" alt="A charcuterie board with rolled salami and prosciutto, pepperoni, mozzarella, olives, cheese cubes with cranberries and many crackers" decoding="async" loading="lazy" draggable="false"></figure>
+      </div>
+      <div class="swipe-filmstrip" aria-hidden="true"><div class="swipe-strip" id="swipe-strip"></div><span class="swipe-line" id="swipe-line"></span></div>
+      <div class="swipe-bar">
+        <div class="swipe-ctl">
+          <button type="button" class="swipe-btn" id="swipe-prev" aria-label="Previous picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="swipe-btn" id="swipe-next" aria-label="Next picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </section>
 
     <p class="home-link"><a href="index.html">Back to home</a></p>
   </main>
 
   <script>
-    // If the visitor came from the Home page, "Back" uses the browser's history,
-    // so the browser's back arrow and this button always behave the same way.
-    document.getElementById('back').addEventListener('click', function (e) {
-      try {
-        if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
-          e.preventDefault();
-          history.back();
-        }
-      } catch (err) { /* falls back to the normal link */ }
-    });
+    // Gallery: swipe or drag sideways, one picture at a time, like a phone gallery.
+    // The small pictures underneath stay still. The white line moves along them and decides which picture is shown.
+    (function () {
+      var track = document.getElementById('swipe-track');
+      var strip = document.getElementById('swipe-strip');
+      var line = document.getElementById('swipe-line');
+      var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+      var prev = document.getElementById('swipe-prev');
+      var next = document.getElementById('swipe-next');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var thumbs = [], active = -1, ticking = false, scrubbing = false;
+
+      slides.forEach(function (s, i) {
+        var img = s.querySelector('img');
+        var m = (img.getAttribute('srcset') || '').match(/(\S+)\s+480w/);
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'thumb'; b.tabIndex = -1;
+        var t = document.createElement('img');
+        t.src = m ? m[1] : img.getAttribute('src'); t.alt = ''; t.decoding = 'async'; t.draggable = false;
+        if (i > 8) t.loading = 'lazy';
+        b.appendChild(t); strip.appendChild(b); thumbs.push(b);
+      });
+
+      function pad() {
+        // Lets the first and last pictures sit in the middle of the screen.
+        var w = track.clientWidth;
+        track.style.paddingLeft = Math.max(0, (w - slides[0].offsetWidth) / 2) + 'px';
+        track.style.paddingRight = Math.max(0, (w - slides[slides.length - 1].offsetWidth) / 2) + 'px';
+      }
+      function slideCenter(i) { return slides[i].offsetLeft + slides[i].offsetWidth / 2; }
+      function thumbCenter(i) { return thumbs[i].offsetLeft + thumbs[i].offsetWidth / 2; }
+      function nearest() {
+        var mid = track.scrollLeft + track.clientWidth / 2, best = 0, d = Infinity;
+        slides.forEach(function (s, i) { var dd = Math.abs(slideCenter(i) - mid); if (dd < d) { d = dd; best = i; } });
+        return best;
+      }
+      // Put the white line at the same spot of the small strip as the big gallery's position.
+      function placeLine(x) { line.style.transform = 'translateX(' + (x - 1) + 'px)'; }
+      function syncStrip() {
+        var mid = track.scrollLeft + track.clientWidth / 2, i = 0;
+        while (i < slides.length - 2 && slideCenter(i + 1) <= mid) i++;
+        var a = slideCenter(i), b = slideCenter(Math.min(i + 1, slides.length - 1));
+        var f = b > a ? Math.max(0, Math.min(1, (mid - a) / (b - a))) : 0;
+        var j = Math.min(i + 1, slides.length - 1);
+        placeLine(thumbCenter(i) + (thumbCenter(j) - thumbCenter(i)) * f);
+      }
+      function update() {
+        ticking = false;
+        if (!scrubbing) syncStrip();
+        var i = nearest();
+        if (i === active) return;
+        active = i;
+        slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+        thumbs.forEach(function (t, k) { t.classList.toggle('is-active', k === i); });
+        (slides[i].getAttribute('data-colors') || '').split(',').forEach(function (c, k) { if (c) document.body.style.setProperty('--c' + (k + 1), c); });
+        prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+      }
+      function go(i, instant) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        track.scrollTo({ left: slideCenter(i) - track.clientWidth / 2, behavior: (instant || reduce.matches) ? 'auto' : 'smooth' });
+      }
+      track.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      prev.addEventListener('click', function () { go(nearest() - 1); });
+      next.addEventListener('click', function () { go(nearest() + 1); });
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(nearest() + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(nearest() - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); go(0); }
+        else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+      });
+
+      // Mouse drag on the big gallery (touch screens already swipe natively).
+      var down = false, startX = 0, startLeft = 0, dragged = false;
+      slides.forEach(function (s, i) { s.addEventListener('click', function () { if (!dragged) go(i); }); });
+      track.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        down = true; dragged = false; startX = e.clientX; startLeft = track.scrollLeft;
+        track.classList.add('is-dragging');
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!down) return;
+        var dx = e.clientX - startX;
+        if (Math.abs(dx) > 4) dragged = true;
+        track.scrollLeft = startLeft - dx;
+      });
+      function end() {
+        if (!down) return;
+        down = false; track.classList.remove('is-dragging');
+        if (dragged) go(nearest());
+        setTimeout(function () { dragged = false; }, 0);
+      }
+      window.addEventListener('pointerup', end);
+      window.addEventListener('pointercancel', end);
+
+      // Drag the white line along the small pictures: the big gallery follows it.
+      var sDown = false;
+      function scrubTo(clientX) {
+        var box = strip.getBoundingClientRect();
+        var x0 = thumbCenter(0), x1 = thumbCenter(thumbs.length - 1);
+        var x = Math.max(x0, Math.min(x1, clientX - box.left + (strip.offsetLeft)));
+        placeLine(x);
+        var p = (x - x0) / (x1 - x0) * (thumbs.length - 1), i = Math.min(thumbs.length - 2, Math.floor(p)), f = p - i;
+        var mid = slideCenter(i) + (slideCenter(i + 1) - slideCenter(i)) * f;
+        track.scrollTo({ left: mid - track.clientWidth / 2, behavior: 'auto' });
+      }
+      function lineIndex() {
+        var m = new DOMMatrixReadOnly(getComputedStyle(line).transform).m41 + 1, best = 0, d = Infinity;
+        thumbs.forEach(function (t, i) { var dd = Math.abs(thumbCenter(i) - m); if (dd < d) { d = dd; best = i; } });
+        return best;
+      }
+      strip.addEventListener('pointerdown', function (e) {
+        sDown = true; scrubbing = true;
+        track.style.scrollSnapType = 'none';
+        strip.setPointerCapture(e.pointerId);
+        scrubTo(e.clientX);
+      });
+      strip.addEventListener('pointermove', function (e) { if (sDown) scrubTo(e.clientX); });
+      function sEnd() {
+        if (!sDown) return;
+        sDown = false;
+        var i = lineIndex();
+        scrubbing = false; track.style.scrollSnapType = '';
+        go(i, true); syncStrip();
+      }
+      strip.addEventListener('pointerup', sEnd);
+      strip.addEventListener('pointercancel', sEnd);
+
+      window.addEventListener('resize', function () { pad(); go(Math.max(active, 0), true); syncStrip(); });
+      strip.style.maxWidth = (thumbs.length * 44 - 4) + 'px';
+      pad(); update(); syncStrip();
+    })();
   </script>
   <script src="analytics.js" defer></script>
 </body>
