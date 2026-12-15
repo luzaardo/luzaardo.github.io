@@ -775,3 +775,15 @@ body:has(.reel.web) .home-link a:hover, body:has(.reel.web) .home-link a:focus-v
 .cb .resp ul { gap: .75rem; }
 .cb .resp li { font-size: 1rem; line-height: 1.7; padding-left: 1.25rem; position: relative; }
 .cb .resp li::before { content: ""; position: absolute; left: .125rem; top: .8em; width: .3125rem; height: .3125rem; background: #000; border-radius: 50%; }
+
+/* More room between "Also check out" and the Back to home button */
+.also { margin-bottom: clamp(4.5rem, 9vw, 8rem); }
+
+/* "Also check out" sits closer to the last section (Takeaways) */
+.story.article.cb { padding-bottom: 0; }
+.story.article.cb .blk:last-child { margin-bottom: 0; }
+
+/* Postpartum: the note under the responsibilities */
+.cb .resp .resp-note { font-family: var(--font-sans); font-size: 1rem; line-height: 1.7; color: #000; margin: 1rem 0 0; max-width: 37rem; }
+.story.article.cb .t > h3.sub:first-of-type { margin-top: 2.25rem; }
+.story.article.cb .t > h2.eyebrow + h3.sub { margin-top: 0; }

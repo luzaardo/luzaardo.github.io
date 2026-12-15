@@ -914,20 +914,20 @@ button.footer-email { background: none; border: 0; padding: 0; margin: 0; font-f
 }
 .about-body p, .about-now { text-wrap: pretty; }
 
-/* Postpartum project (the top one): its text panel turns solid brand purple on hover or keyboard focus.
+/* Postpartum project (each project keeps its own color after reordering): its text panel turns solid brand purple on hover or keyboard focus.
    White text on #9256c0 keeps readable contrast (the black text would be too faint). */
-.work-item:first-child .work-text { transition: background-color .25s ease, color .25s ease; }
-.work-item:first-child:hover .work-text, .work-item:first-child:focus-within .work-text { background: #9256c0; }
-.work-item:first-child:hover .work-text :is(.result, .result-sub, .go, .tags li),
-.work-item:first-child:focus-within .work-text :is(.result, .result-sub, .go, .tags li) { color: #fff; border-color: #fff; }
-.work-item:first-child:hover .work-text .go, .work-item:first-child:focus-within .work-text .go { border: 0; }
-@media (prefers-reduced-motion: reduce) { .work-item:first-child .work-text { transition: none; } }
+.work-item[data-also-img="project-2-postpartum"] .work-text { transition: background-color .25s ease, color .25s ease; }
+.work-item[data-also-img="project-2-postpartum"]:hover .work-text, .work-item[data-also-img="project-2-postpartum"]:focus-within .work-text { background: #9256c0; }
+.work-item[data-also-img="project-2-postpartum"]:hover .work-text :is(.result, .result-sub, .go, .tags li),
+.work-item[data-also-img="project-2-postpartum"]:focus-within .work-text :is(.result, .result-sub, .go, .tags li) { color: #fff; border-color: #fff; }
+.work-item[data-also-img="project-2-postpartum"]:hover .work-text .go, .work-item[data-also-img="project-2-postpartum"]:focus-within .work-text .go { border: 0; }
+@media (prefers-reduced-motion: reduce) { .work-item[data-also-img="project-2-postpartum"] .work-text { transition: none; } }
 
-/* Bocabox project (the second one): its text panel turns solid brand orange on hover or keyboard focus.
+/* Bocabox project (its color stays with it): its text panel turns solid brand orange on hover or keyboard focus.
    Black text stays on orange because it has strong contrast. */
-.work-item.reverse .work-text { transition: background-color .25s ease; }
-.work-item.reverse:hover .work-text, .work-item.reverse:focus-within .work-text { background: #e89145; }
-@media (prefers-reduced-motion: reduce) { .work-item.reverse .work-text { transition: none; } }
+.work-item[data-also-img="project-1-bocabox"] .work-text { transition: background-color .25s ease; }
+.work-item[data-also-img="project-1-bocabox"]:hover .work-text, .work-item[data-also-img="project-1-bocabox"]:focus-within .work-text { background: #e89145; }
+@media (prefers-reduced-motion: reduce) { .work-item[data-also-img="project-1-bocabox"] .work-text { transition: none; } }
 
 /* Mission statement and "Learn more" act as one link: hovering or focusing either turns both fuchsia together */
 .intro:has(.learn-more:hover, .learn-more:focus-visible) .subtitle-link { color: #df4f9a; }
@@ -1134,3 +1134,19 @@ body:has(.swipe)::before {
 .intro .menu-link:not(.egg-link) { text-decoration: none; transition: color .2s ease; }
 .intro .menu-link:not(.egg-link):hover, .intro .menu-link:not(.egg-link):focus-visible { color: #df4f9a; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .intro .menu-link:not(.egg-link) { transition: none; } }
+
+/* Pop-ups: the back arrow is replaced by a plain "Back to home" text button, same as the Playground page */
+#cv-dialog .r-back.btn, #contact-dialog .r-back.btn {
+  width: auto; height: auto; min-width: 0; min-height: 44px; padding: .6rem 0; margin-left: 0;
+  font-family: var(--font-heading); font-weight: 400; font-size: 1rem; line-height: 1; color: #fff;
+  background: transparent; border: 0; box-shadow: none; text-decoration: none; cursor: pointer; transition: color .2s ease;
+}
+#cv-dialog .r-back.btn:hover, #cv-dialog .r-back.btn:focus-visible,
+#contact-dialog .r-back.btn:hover, #contact-dialog .r-back.btn:focus-visible { color: #df4f9a; background: transparent; }
+#cv-dialog .r-back.btn:focus-visible, #contact-dialog .r-back.btn:focus-visible { outline: 2px solid #df4f9a; outline-offset: 2px; }
+@media (min-width: 1400px) { #cv-dialog .r-back.btn, #contact-dialog .r-back.btn { left: clamp(3rem, 5vw, 6rem); } }
+@media (prefers-reduced-motion: reduce) { #cv-dialog .r-back.btn, #contact-dialog .r-back.btn { transition: none; } }
+
+/* Each project keeps its own hover color, whichever order they are listed in */
+.work-item[data-also-img="project-1-bocabox"] { --hover: #e89145; --hover-text: #000; }
+.work-item[data-also-img="project-2-postpartum"] { --hover: #9256c0; --hover-text: #fff; }
